@@ -55,7 +55,7 @@ h1{font-size:clamp(3.7rem,10vw,8rem);font-weight:400;line-height:.88;letter-spac
 .quiz-wrap{max-width:690px;margin:auto;padding:30px;background:linear-gradient(145deg,#25121a,#120a10);border:1px solid var(--line);box-shadow:0 20px 60px #0006;text-align:center}
 .quiz-wrap h3{font-weight:400;font-size:1.45rem;margin:5px 0 20px}.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:510px;margin:0 auto 18px}
 .quiz-option{border:1px solid #d89a6d55;background:#1a0c12;color:#f8e8e4;padding:13px 12px;border-radius:28px;font: .83rem Arial,sans-serif;transition:.2s}.quiz-option:hover,.quiz-option.selected{background:#74223a;border-color:#ff9bb3}
-.quiz-feedback{min-height:25px;color:var(--gold);font: .85rem Arial,sans-serif}
+.quiz-feedback{min-height:25px;color:var(--gold);font: .85rem/1.6 Arial,sans-serif;margin:10px auto}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{background:#173b2c;border-color:#78c99b;color:#e6ffef}.quiz-option.wrong{background:#4a1824;border-color:#e78394;color:#ffe9ed}.cta:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.25)}.quiz-result{margin:22px auto 0;padding:22px 15px;border:1px solid #d89a6d66;border-radius:16px;background:#1d1017}.quiz-result strong{display:block;font:2rem Georgia,serif;color:#f5cc91;margin:8px 0}.quiz-result p{color:#edc6c8;line-height:1.6;margin:8px 0 16px}
 .countdown-panel{background:linear-gradient(120deg,#1b0b11,#2b101b 50%,#14080d);border-block:1px solid #e8bd7e33}
 .countdown{display:flex;gap:12px;justify-content:center;margin:32px auto 22px}.timebox{min-width:83px;padding:16px 9px;background:#13080dbb;border:1px solid #e5a36d88;border-radius:12px;box-shadow:0 0 22px #a9324a1a}
 .timebox strong{display:block;font-size:2rem;font-weight:400;color:#ffe0c1}.timebox span{font: .6rem Arial,sans-serif;letter-spacing:.16em;color:#d9bdbd}
@@ -164,10 +164,16 @@ h1{font-size:clamp(3.7rem,10vw,8rem);font-weight:400;line-height:.88;letter-spac
     <div class="section-head"><div class="eyebrow">A tiny pause in our story</div><h2>A little quiz <span class="script">for you.</span></h2><p class="section-desc">Just a few sweet questions — because a birthday should have a little fun, too.</p></div>
     <div class="quiz-wrap">
       <div class="eyebrow" id="quizCounter">QUESTION 01 · 03</div>
-      <h3 id="quizQuestion">What makes an ordinary day feel special?</h3>
+      <h3 id="quizQuestion">Mere birthday letter ke hisaab se, mere liye sabse zyada kya matter karta hai?</h3>
       <div class="quiz-options" id="quizOptions"></div>
       <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
-      <button class="cta secondary" style="margin-top:12px" onclick="nextQuiz()">Next question →</button>
+      <button class="cta secondary" id="quizNext" style="margin-top:12px" onclick="nextQuiz()" disabled>Next question →</button>
+      <div class="quiz-result" id="quizResult" aria-live="polite" hidden>
+        <div class="eyebrow">YOUR LITTLE QUIZ RESULT</div>
+        <strong id="quizScore">0 / 3</strong>
+        <p id="quizResultMessage"></p>
+        <button class="cta secondary" onclick="restartQuiz()">Play again ↻</button>
+      </div>
     </div>
   </div>
 </section>
@@ -273,20 +279,56 @@ carousel.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX
 carousel.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45){dx<0?nextMemory():prevMemory()}},{passive:true});
 
 const quiz=[
- {q:'What makes an ordinary day feel special?',a:['A little laughter','Your smile ❤️','A perfect sunset','All the little things'],correct:3,feedback:'Exactly — the little things become everything. ❤️'},
- {q:'What do I wish for you this year?',a:['Happiness','Dreams coming true','A thousand reasons to smile','All of these, always'],correct:3,feedback:'Every single one of these, and so much more. ✨'},
- {q:'What is this little page?',a:['Just a website','A birthday surprise','A tiny love letter','All of the above, made for you'],correct:3,feedback:'All of the above — and every bit of it is for you, Ladli. 💗'}
+ {q:'Mere birthday letter ke hisaab se, mere liye sabse zyada kya matter karta hai?',a:['Tumhari khushi','Expensive gifts','Big birthday parties','Perfect photos'],correct:0,correctFeedback:'Bilkul sahi! Tumhari khushi mere liye bahut mayne rakhti hai. ❤️',wrongFeedback:'Close! Mere letter mein maine likha tha ki tumhari khushi mere liye bahut mayne rakhti hai. ❤️'},
+ {q:'Main tumhare liye kya hote dekhna chahta hoon?',a:['Har din ek nayi trip','Sabse bade birthday gifts','Tumhare har sapne poore hote hue','Social media par fame'],correct:2,correctFeedback:'Exactly! Main tumhare har sapne ko poora hote dekhna chahta hoon. ✨',wrongFeedback:'Mera wish tha ki main tumhare har sapne ko poora hote dekhun. ✨'},
+ {q:'Main tumhari life mein kya banna chahta hoon?',a:['Tumhara personal photographer','Tumhari har muskaan ki wajah','Tumhara shopping partner','Tumhara alarm clock'],correct:1,correctFeedback:'Yes! Main tumhari har muskaan ki wajah banna chahta hoon. 💗',wrongFeedback:'Maine letter mein kaha tha: tumhari har muskaan ki wajah banna chahta hoon. 💗'}
 ];
-let quizIndex=0,quizAnswered=false;
+let quizIndex=0,quizAnswered=false,quizScore=0;
 function renderQuiz(){
  const q=quiz[quizIndex];quizAnswered=false;
  document.getElementById('quizCounter').textContent='QUESTION '+String(quizIndex+1).padStart(2,'0')+' · 03';
+ document.getElementById('quizQuestion').hidden=false;
+ document.getElementById('quizOptions').hidden=false;
+ document.getElementById('quizFeedback').hidden=false;
+ document.getElementById('quizResult').hidden=true;
  document.getElementById('quizQuestion').textContent=q.q;
- document.getElementById('quizFeedback').textContent='';
+ document.getElementById('quizFeedback').textContent='Choose one answer to see whether you got it right.';
+ const next=document.getElementById('quizNext');next.disabled=true;next.textContent=quizIndex===quiz.length-1?'See my result →':'Next question →';next.hidden=false;
  const root=document.getElementById('quizOptions');root.innerHTML='';
- q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=answer;b.onclick=()=>{if(quizAnswered)return;quizAnswered=true;b.classList.add('selected');document.getElementById('quizFeedback').textContent=q.feedback};root.appendChild(b)});
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement('button');b.className='quiz-option';b.textContent=answer;
+  b.onclick=()=>{
+   if(quizAnswered)return;
+   quizAnswered=true;
+   if(i===q.correct)quizScore++;
+   [...root.children].forEach((option,j)=>{
+    option.disabled=true;
+    if(j===q.correct)option.classList.add('correct');
+    if(j===i && i!==q.correct)option.classList.add('wrong','selected');
+   });
+   document.getElementById('quizFeedback').textContent=i===q.correct?q.correctFeedback:q.wrongFeedback;
+   next.disabled=false;
+  };
+  root.appendChild(b);
+ });
 }
-function nextQuiz(){quizIndex=(quizIndex+1)%quiz.length;renderQuiz()}
+function nextQuiz(){
+ if(!quizAnswered)return;
+ if(quizIndex<quiz.length-1){quizIndex++;renderQuiz();return;}
+ document.getElementById('quizCounter').textContent='QUIZ COMPLETE · THANK YOU, LADLI';
+ document.getElementById('quizQuestion').hidden=true;
+ document.getElementById('quizOptions').hidden=true;
+ document.getElementById('quizFeedback').hidden=true;
+ document.getElementById('quizNext').hidden=true;
+ document.getElementById('quizResult').hidden=false;
+ document.getElementById('quizScore').textContent=quizScore+' / '+quiz.length;
+ document.getElementById('quizResultMessage').textContent=
+  quizScore===3?'Perfect score! You remembered every little wish. Tumhari smile hamesha bani rahe. ❤️':
+  quizScore===2?'So close! You know my wishes well — and there is always more love in the letter. 💗':
+  quizScore===1?'A sweet start! Read my little letter once more; every line has a wish for you. ❤️':
+  'No worries, Ladli. This was just a little game — the real message is waiting in my letter. ❤️';
+}
+function restartQuiz(){quizIndex=0;quizScore=0;renderQuiz()}
 renderQuiz();
 
 function updateCountdown(){
