@@ -13,7 +13,9 @@ const birthdaySoundtrack = (() => {
   }
 
   function startSong() {
-    if (inBook && !retryOnTap) return;
+    // Phones can pause an otherwise healthy track without rejecting play().
+    // Resume it on a gesture, but never replay a naturally completed wish.
+    if (inBook && (audio.ended || (!audio.paused && !retryOnTap))) return;
     inBook = true;
     if (audio.error) audio.load();
     retryOnTap = false;

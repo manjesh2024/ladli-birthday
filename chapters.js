@@ -5,6 +5,9 @@ const journey = (() => {
   const menu = document.getElementById('chapterMenu');
   const links = document.getElementById('chapterLinks');
   const footer = document.querySelector('.footer');
+  // Hash navigation positions its own chapters after unlocking them.
+  // WebKit's later scroll restoration can otherwise put #letter back at the cover.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const hints = {
     memories: 'Explore all four memories, or turn the page now.',
     story: 'Take your time with these little chapters.',

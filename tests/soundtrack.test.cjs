@@ -58,6 +58,27 @@ test('audible opening: first control carries the heard position into the full so
   assert.deepEqual(calls, [0, 3.125]);
 });
 
+test('after an interruption the next control resumes from the same position, once', () => {
+  const { audio, click, calls } = visit();
+  click();
+  audio.currentTime = 17.625;
+  audio.pause();
+  click();
+  click();
+  assert.equal(audio.paused, false);
+  assert.deepEqual(calls, [0, 0, 17.625]);
+});
+
+test('a naturally completed song stays silent until the book is replayed', () => {
+  const { audio, click, calls, replay } = visit();
+  click();
+  audio.ended = audio.paused = true;
+  click();
+  assert.deepEqual(calls, [0, 0]);
+  replay();
+  assert.deepEqual(calls, [0, 0, 0]);
+});
+
 test('the cover holds at the end of the greeting; the first control releases the rest', () => {
   const { audio, click, tick } = visit();
   audio.currentTime = introEnd + .05;
