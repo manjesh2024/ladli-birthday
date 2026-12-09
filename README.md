@@ -15,14 +15,14 @@ A cinematic birthday surprise for Muskaan (Ladli), for **19 December 2026**.
 
 ## Turning the page
 
-The public link starts at the book cover. Tap **Mere liye kholo** to open the album. Viewing all four different memories opens the story below; reaching the end of the story, quiz result, countdown, opened letter or gift message opens the next chapter. Nothing pulls the reader away on a timer. Each chapter also has an **Agla panna** link for moving on early. The countdown never date-locks the letter.
+The public link starts at the book cover. Tap **Mere liye kholo** to open the album, then **Agla panna** to turn each page. Only the current chapter is visible. Scrolling reads that page, and swiping the album changes only the photo. Completing the quiz, opening the letter or gift, and reaching the bottom never turns a page. The countdown never date-locks the letter.
 
 The chapter menu revisits unlocked sections. Existing direct links (such as `#quiz` or `#letter`) still open at the requested chapter. Replay on the final wish starts over with a closed envelope, unopened gift and fresh quiz.
 
 ## Files
 
 - `index.html` — birthday content, base styles and interactions
-- `chapters.js` — chapter unlocking, progress and direct navigation
+- `chapters.js` — button-driven page turns, progress and direct navigation
 - `chapters.css` — chapter controls and mobile layout
 - `book.css` — bound cover, album prints, paper folds and reduced-motion styling
 - `soundtrack.js` — cover autoplay, first-tap handoff and replay

@@ -36,12 +36,12 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
 #chapterLinks [aria-current], #chapterLinks a[href]:hover { background: #432036; color: var(--gold2); }
 #chapterLinks [aria-disabled] { color: #b6a2af; }
 #chapterLinks [aria-disabled]::after { content: 'Later'; margin-left: auto; font-size: .67rem; }
-.section[data-chapter] { min-height: calc(100svh - var(--bar) - var(--safe-top)); display: grid; align-content: center; padding-block: clamp(44px, 7vw, 92px); }
+.section[data-chapter] { margin-top: calc(var(--bar) + var(--safe-top)); min-height: calc(100svh - var(--bar) - var(--safe-top)); display: grid; align-content: center; padding-block: clamp(44px, 7vw, 92px); }
 .section-head h2, .nickname { text-wrap: balance; }
 .page-turn { margin: clamp(30px, 5vw, 54px) auto 0; text-align: center; }
 .page-turn::before { content: '✧'; display: block; margin-bottom: 10px; color: var(--gold); }
 .page-turn p { margin: 0 auto 13px; color: var(--muted); font: italic .94rem/1.5 Georgia, serif; }
-.page-turn a, .cta, .circle-btn { min-height: 44px; }
+.cta, .circle-btn { min-height: 44px; }
 .circle-btn { width: 44px; }
 .dots { gap: 0; }
 .dot, .dot.active { width: 44px; height: 44px; display: grid; place-items: center; background: none; box-shadow: none; }

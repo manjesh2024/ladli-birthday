@@ -1,5 +1,4 @@
-// Only unlocked chapters participate in layout, focus order and normal scrolling.
-// Completion extends the page; only explicit navigation moves the reader.
+// Only the selected page is in the layout. Scroll is for reading that page.
 const journey = (() => {
   const chapters = [...document.querySelectorAll('main > [data-chapter]')];
   const menu = document.getElementById('chapterMenu');
@@ -17,7 +16,7 @@ const journey = (() => {
     gift: 'Unwrap your surprise, or go straight to your wish.'
   };
   const pad = n => String(n).padStart(2, '0');
-  let frontier = 0, active = -1, frame = 0;
+  let furthest = 0, active = 0;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const cover = document.querySelector('.hero-panel');
   let opening = null, leaf = null;
@@ -40,8 +39,9 @@ const journey = (() => {
       const hint = document.createElement('p');
       hint.textContent = hints[chapter.id];
       const next = chapters[i + 1];
-      const onward = document.createElement('a');
-      onward.href = '#' + next.id;
+      const onward = document.createElement('button');
+      onward.type = 'button';
+      onward.dataset.page = next.id;
       onward.className = 'cta';
       onward.textContent = 'Agla panna →';
       onward.setAttribute('aria-label', 'Agla panna: ' + next.dataset.chapter);
@@ -51,47 +51,23 @@ const journey = (() => {
     return link;
   });
 
-  function renderLocks() {
-    chapters.forEach((chapter, i) => {
-      chapter.hidden = i > frontier;
-      const hint = chapter.querySelector('.page-turn p');
-      if (hint) hint.textContent = i < frontier ? 'The next chapter is open. Scroll on whenever you’re ready.' : hints[chapter.id];
-      if (chapter.hidden) {
-        entries[i].removeAttribute('href');
-        entries[i].setAttribute('aria-disabled', 'true');
+  function showPage(i) {
+    active = i;
+    furthest = Math.max(furthest, i);
+    chapters.forEach((chapter, j) => {
+      chapter.hidden = j !== i;
+      const link = entries[j];
+      if (j === i) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+      if (j > furthest) {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
       } else {
-        entries[i].href = '#' + chapter.id;
-        entries[i].removeAttribute('aria-disabled');
+        link.href = '#' + chapter.id;
+        link.removeAttribute('aria-disabled');
       }
     });
-    footer.hidden = frontier < chapters.length - 1;
-  }
-
-  function unlockThrough(i) {
-    if (i <= frontier || i >= chapters.length) return;
-    frontier = i;
-    renderLocks();
-  }
-
-  function complete(id) {
-    if (chapters[frontier].id === id) unlockThrough(frontier + 1);
-  }
-
-  function readingIndex() {
-    const line = Math.min(innerHeight * 0.4, 240);
-    for (let i = frontier; i > 0; i--) {
-      if (chapters[i].getBoundingClientRect().top <= line) return i;
-    }
-    return 0;
-  }
-
-  function markCurrent(i) {
-    if (active === i) return;
-    active = i;
-    entries.forEach((link, j) => {
-      if (i === j) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
-    });
+    footer.hidden = i !== chapters.length - 1;
     document.getElementById('chapterCount').textContent = `PANNA ${pad(i + 1)} / ${pad(chapters.length)}`;
     document.getElementById('chapterName').textContent = chapters[i].dataset.chapter;
     document.getElementById('progressBar').style.width = `${100 * (i + 1) / chapters.length}%`;
@@ -106,11 +82,10 @@ const journey = (() => {
   function go(i, focus = true, turn = false) {
     clearTurn();
     menu.open = false;
-    unlockThrough(i);
+    showPage(i);
     const chapter = chapters[i];
     if (focus) chapter.querySelector('h1,h2').focus({preventScroll: true});
-    chapter.scrollIntoView({block: 'start', behavior: 'instant'});
-    markCurrent(i);
+    window.scrollTo({top: 0, behavior: 'instant'});
     if (turn && !motion.matches) {
       const sheet = document.createElement('div');
       sheet.className = 'turn-leaf';
@@ -131,16 +106,17 @@ const journey = (() => {
   document.addEventListener('click', event => {
     if (!menu.contains(event.target)) menu.open = false;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const anchor = event.target.closest('a[href^="#"]');
-    if (!anchor) return;
-    const i = chapters.findIndex(c => c.id === anchor.hash.slice(1));
+    const control = event.target.closest('button[data-page], a[href^="#"]');
+    if (!control) return;
+    const id = control.dataset.page || control.hash.slice(1);
+    const i = chapters.findIndex(c => c.id === id);
     if (i < 0) return;
     event.preventDefault();
     const navigate = () => {
-      if (location.hash !== anchor.hash) history.pushState(null, '', anchor.hash);
-      go(i, true, anchor.closest('.page-turn') !== null);
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      go(i, true, control.closest('.page-turn') !== null);
     };
-    if (anchor.classList.contains('hero-cta') && !motion.matches && cover.animate) {
+    if (control.classList.contains('hero-cta') && !motion.matches && cover.animate) {
       if (opening) return;
       cover.parentElement.dataset.opening = '';
       opening = cover.animate([
@@ -158,34 +134,17 @@ const journey = (() => {
     }
   });
   menu.addEventListener('focusout', event => {
-    if (!menu.contains(event.relatedTarget)) menu.open = false;
+    // WebKit can blur the summary without focusing the tapped link until click.
+    // An actual click outside is already handled by the document listener.
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
   });
   window.addEventListener('hashchange', fromAddress);
   window.addEventListener('pagehide', clearTurn);
-  const onScroll = () => {
-    if (!frame) frame = requestAnimationFrame(() => { frame = 0; markCurrent(readingIndex()); });
-  };
-  window.addEventListener('scroll', onScroll, {passive: true});
-  window.addEventListener('resize', onScroll);
-
-  renderLocks();
   fromAddress();
-  if ('IntersectionObserver' in window) {
-    const endObserver = new IntersectionObserver(events => {
-      for (const event of events) {
-        if (event.isIntersecting && event.intersectionRatio >= 0.7 && event.target.getClientRects().length) {
-          complete(event.target.closest('[data-chapter]').id);
-        }
-      }
-    }, {threshold: 0.7});
-    document.querySelectorAll('[data-chapter-end]').forEach(end => endObserver.observe(end));
-  }
   return {
-    complete,
-    current: () => chapters[readingIndex()].id,
+    current: () => chapters[active].id,
     reset() {
-      frontier = 0;
-      renderLocks();
+      furthest = 0;
       history.replaceState(null, '', '#home');
       go(0);
     }

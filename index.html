@@ -156,13 +156,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <h1><span>Meri</span><span>Ladli</span></h1>
       <p class="cover-date">19 December 2026</p>
       <p class="hero-copy">तुम्हारी Smile, तुम्हारी बातें और तुम्हारा साथ…<br>ये छोटी-छोटी चीज़ें मेरी दुनिया को खूबसूरत बनाती हैं।</p>
-      <a class="hero-cta" href="#memories">Mere liye kholo <span aria-hidden="true">→</span></a>
+      <button class="hero-cta" type="button" data-page="memories">Mere liye kholo <span aria-hidden="true">→</span></button>
       <p class="cover-edition">Maann se, sirf tumhare liye</p>
     </div>
   </div>
 </section>
 
-<section class="section memories-section" id="memories" data-chapter="Memories">
+<section class="section memories-section" id="memories" data-chapter="Memories" hidden>
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">LITTLE PIECES OF US</div>
@@ -188,7 +188,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
   </div>
 </section>
 
-<section class="section" id="story" data-chapter="Our story">
+<section class="section" id="story" data-chapter="Our story" hidden>
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">NOT JUST DATES ON A CALENDAR</div>
@@ -200,11 +200,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <article class="story-card reveal" data-tilt><div class="chapter">SOMEWHERE ALONG THE WAY</div><h3>Comfort in the little things</h3><p>Those conversations, silly jokes and quiet moments that mean more than they seem.</p></article>
       <article class="story-card reveal" data-tilt><div class="chapter">TODAY & ALWAYS</div><h3>Still choosing more memories</h3><p>Grateful for this chapter, excited for every page still unwritten.</p></article>
     </div>
-    <p class="story-foot reveal" data-chapter-end>And the most beautiful pages are still ahead… ✨</p>
+    <p class="story-foot reveal">And the most beautiful pages are still ahead… ✨</p>
   </div>
 </section>
 
-<section class="section quiz-section" id="quiz" data-chapter="Little quiz">
+<section class="section quiz-section" id="quiz" data-chapter="Little quiz" hidden>
   <div class="container">
     <div class="section-head reveal"><div class="eyebrow">A TINY PAUSE IN OUR STORY</div><h2>A little quiz <span class="script">for you.</span></h2><p class="section-desc">Just a few sweet questions — because a birthday should have a little fun, too.</p></div>
     <div class="quiz-wrap reveal">
@@ -215,13 +215,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <button class="cta secondary" id="quizNext" style="margin-top:12px" onclick="nextQuiz()" disabled>Next question →</button>
       <div class="quiz-result" id="quizResult" aria-live="polite" hidden>
         <div class="eyebrow">YOUR LITTLE QUIZ RESULT</div><strong id="quizScore">0 / 3</strong><p id="quizResultMessage"></p>
-        <button class="cta secondary" data-chapter-end onclick="restartQuiz()">Play again ↻</button>
+        <button class="cta secondary" onclick="restartQuiz()">Play again ↻</button>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section countdown-panel" id="birthday" data-chapter="Countdown">
+<section class="section countdown-panel" id="birthday" data-chapter="Countdown" hidden>
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">THE DAY WE CELEBRATE YOU</div>
@@ -231,11 +231,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
     <div class="countdown reveal" aria-label="Countdown to the birthday">
       <div class="timebox"><strong id="days">--</strong><span>DAYS</span></div><div class="timebox"><strong id="hours">--</strong><span>HOURS</span></div><div class="timebox"><strong id="minutes">--</strong><span>MINUTES</span></div><div class="timebox"><strong id="seconds">--</strong><span>SECONDS</span></div>
     </div>
-    <p class="countdown-caption" id="countdownCaption" data-chapter-end>Every second brings us closer to your special day. ❤️</p>
+    <p class="countdown-caption" id="countdownCaption">Every second brings us closer to your special day. ❤️</p>
   </div>
 </section>
 
-<section class="section letter-area" id="letter" data-chapter="Your letter">
+<section class="section letter-area" id="letter" data-chapter="Your letter" hidden>
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">A NOTE, SEALED WITH LOVE</div>
@@ -255,12 +255,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <p>तुम्हारे हर सपने को पूरा होते देखना चाहता हूँ। तुम्हारी हर मुस्कान की वजह बनना चाहता हूँ।</p>
       <p>Happy Birthday Meri Ladli। ❤️</p>
       <p>हमेशा मुस्कुराती रहना।</p>
-      <div class="signoff" data-chapter-end>— Apka apna Maann ❤️</div>
+      <div class="signoff">— Apka apna Maann ❤️</div>
     </article>
   </div>
 </section>
 
-<section class="section gift-area" id="gift" data-chapter="Surprise">
+<section class="section gift-area" id="gift" data-chapter="Surprise" hidden>
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">ONE MORE SURPRISE · JUST FOR YOU</div>
@@ -276,12 +276,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <div class="eyebrow">A WISH FOR YOUR WHOLE YEAR</div>
       <h3>Happy Birthday, Meri Ladli! ❤️</h3>
       <p>तुम्हारे हर सपने को पूरा होते देखना चाहता हूँ। तुम्हारी हर मुस्कान की वजह बनना चाहता हूँ। हमेशा मुस्कुराती रहना — क्योंकि तुम्हारी खुशी मेरे लिए बहुत मायने रखती है।</p>
-      <p class="signoff" data-chapter-end>— Apka apna Maann</p>
+      <p class="signoff">— Apka apna Maann</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="wishes" data-chapter="Final wish">
+<section class="section" id="wishes" data-chapter="Final wish" hidden>
   <div class="container section-head reveal">
     <div class="eyebrow">दीपों की जगह आज सितारों की रोशनी · खुशियों की बरसात</div>
     <h2>A million more <span class="script">smiles.</span></h2>
@@ -292,7 +292,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 </section>
 </main>
 
-<footer class="footer">A LITTLE SURPRISE · MADE WITH <strong>♥</strong> · FOREVER YOURS, MERI LADLI</footer>
+<footer class="footer" hidden>A LITTLE SURPRISE · MADE WITH <strong>♥</strong> · FOREVER YOURS, MERI LADLI</footer>
 
 <audio id="birthdayMusic" src="assets/birthday-wish.mp3" data-intro-end="9.6" preload="auto" autoplay hidden></audio>
 
@@ -301,12 +301,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 <script>
 const memories=Array.from(document.querySelectorAll('.memory-card'));
 let memoryIndex=0;
-const seenMemories=new Set();
 function renderMemories(){
  memories.forEach((card,i)=>card.classList.toggle('active',i===memoryIndex));
  document.querySelectorAll('.dot').forEach((dot,i)=>{dot.classList.toggle('active',i===memoryIndex);dot.setAttribute('aria-pressed',String(i===memoryIndex))});
- seenMemories.add(memoryIndex);
- if(seenMemories.size===memories.length) journey.complete('memories');
  const pos=document.getElementById('memoryPosition');if(pos)pos.textContent=(memoryIndex+1)+' / '+memories.length;
 }
 const dots=document.getElementById('memoryDots');
@@ -398,7 +395,7 @@ function replayStory(){
  clearTimeout(letterTimer);clearTimeout(giftTimer);
  document.getElementById('giftMessage').classList.add('hidden');document.getElementById('giftBox').classList.remove('open');document.getElementById('giftBox').setAttribute('aria-expanded','false');
  document.getElementById('loveLetter').classList.add('hidden');document.querySelector('.letter-stage').hidden=false;document.getElementById('envelopeButton').classList.remove('opened');document.getElementById('envelopeButton').setAttribute('aria-expanded','false');
- seenMemories.clear();memoryIndex=0;renderMemories();restartQuiz();journey.reset();
+ memoryIndex=0;renderMemories();restartQuiz();journey.reset();
 }
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
