@@ -22,8 +22,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 .topbar{height:72px;position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,68px);border-bottom:1px solid #efc88a20;background:#0c0710b8;backdrop-filter:blur(22px);transition:background .3s}
 .brand{font-size:1.25rem;color:var(--gold2);font-style:italic;white-space:nowrap;text-shadow:0 0 22px #e7b5783b}.brand b{color:var(--rose);font-style:normal}
 .nav{display:flex;gap:clamp(12px,2.4vw,32px);align-items:center;font: .72rem Arial,sans-serif;letter-spacing:.08em;color:#f1dfe4}.nav a{opacity:.8;transition:color .25s,opacity .25s}.nav a:hover{color:var(--gold2);opacity:1}
-.music-btn{display:flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #df9c8877;border-radius:30px;background:#1a0c17;color:white;font:.72rem Arial,sans-serif;white-space:nowrap;box-shadow:inset 0 0 18px #f4b2bb0a,0 7px 25px #0004}
-.disc{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f7d4a5,#9c2e50 70%);color:#2b101e}
 .hero{min-height:100svh;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;padding:115px 18px 82px;perspective:1300px}
 .hero-bg{position:absolute;inset:-3%;z-index:-3;background:linear-gradient(90deg,#09060dbb,#09060d26 52%,#09060dba),linear-gradient(0deg,#09060d 0%,transparent 42%,#09060d44 100%),url("assets/hero-cinematic.webp") center 52%/cover no-repeat;transform:scale(1.035);will-change:transform}
 .hero-vignette{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at center,#180b1510 15%,#09060d66 72%),linear-gradient(180deg,#09060d1c,#09060d00 55%,#09060d)}
@@ -124,17 +122,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 .gift-message p{color:var(--muted);font:.88rem/1.85 Arial,sans-serif}
 .footer{text-align:center;padding:55px 20px 70px;color:#c1a5b0;font:.62rem Arial,sans-serif;letter-spacing:.19em}
 .footer strong{color:var(--rose);font:italic 1rem Georgia,serif}
-.song-modal{position:fixed;right:20px;top:85px;z-index:110;width:min(365px,calc(100vw - 40px));padding:14px;border:1px solid #e8bd7e77;background:#160a13f5;box-shadow:0 18px 60px #000d;backdrop-filter:blur(16px)}
-.song-title{display:flex;justify-content:space-between;align-items:center;color:var(--gold2);font:.75rem Arial,sans-serif;margin-bottom:10px}.song-title button{border:0;background:none;color:white;font-size:1.2rem}
-.song-frame{aspect-ratio:16/9;background:#080508;display:grid;place-items:center;color:#d9afb8;font:.8rem Arial,sans-serif;text-align:center;padding:8px}.song-frame iframe{width:100%;height:100%;border:0}
-.song-note{font:.65rem/1.5 Arial,sans-serif;color:#bba5aa;margin:9px 0 0}
 .hidden{display:none!important}
 .reveal{opacity:0;transform:translateY(35px) rotateX(4deg);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.visible{opacity:1;transform:none}
 @keyframes cardReveal{from{opacity:0;transform:translateY(35px) rotateY(-14deg) rotateX(5deg) scale(.94)}to{opacity:1;transform:translateY(0) rotateY(0) rotateX(0) scale(1)}}
 @keyframes letterArrive{from{opacity:0;transform:translateY(45px) rotateX(-12deg) scale(.96)}to{opacity:1;transform:none}}
 @keyframes giftPop{30%{transform:scale(1.1) rotateY(12deg)}100%{transform:scale(1)}}
 @media(max-width:820px){.nav{display:none}.topbar{height:64px}.hero{padding-top:95px}.hero-panel{padding:38px 20px}.hero-orbit{width:90vw}.scroll-cue{display:none}.memory-stage{min-height:400px}.memory-img{height:285px}.story-grid{grid-template-columns:1fr}.story-card{min-height:unset}.quiz-options{grid-template-columns:1fr}.timebox{min-width:66px;padding:14px 5px}.timebox strong{font-size:1.65rem}.countdown{gap:7px}.section{padding:76px 0}}
-@media(max-width:400px){.brand{font-size:1.05rem}.music-btn{padding:7px 9px}.music-btn small{display:none}.memory-img{height:240px}.timebox{min-width:59px}.timebox span{font-size:.49rem;letter-spacing:.1em}}
+@media(max-width:400px){.brand{font-size:1.05rem}.memory-img{height:240px}.timebox{min-width:59px}.timebox span{font-size:.49rem;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="chapters.css">
@@ -149,7 +143,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
     <summary><span><small id="chapterCount">PANNA 01 / 08</small><span id="chapterName">Welcome</span></span><i aria-hidden="true">⌄</i></summary>
     <nav id="chapterLinks" aria-label="Birthday chapters"></nav>
   </details>
-  <button class="music-btn" id="songToggle" onclick="toggleSong(this)" aria-expanded="false" aria-controls="songModal" aria-label="Birthday song: Happy Birthday from Ishq Forever"><span class="disc">♫</span><span>BIRTHDAY SONG<br><small style="color:#c9aeb4">Ishq Forever</small></span></button>
 </header>
 
 <main>
@@ -283,8 +276,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <div class="eyebrow">A WISH FOR YOUR WHOLE YEAR</div>
       <h3>Happy Birthday, Meri Ladli! ❤️</h3>
       <p>तुम्हारे हर सपने को पूरा होते देखना चाहता हूँ। तुम्हारी हर मुस्कान की वजह बनना चाहता हूँ। हमेशा मुस्कुराती रहना — क्योंकि तुम्हारी खुशी मेरे लिए बहुत मायने रखती है।</p>
-      <p class="signoff">— Apka apna Maann</p>
-      <button class="cta secondary" id="giftSong" data-chapter-end aria-controls="songModal" aria-expanded="false" onclick="toggleSong(this)">Tumhare naam ek gaana ♫</button>
+      <p class="signoff" data-chapter-end>— Apka apna Maann</p>
     </div>
   </div>
 </section>
@@ -295,23 +287,16 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
     <h2>A million more <span class="script">smiles.</span></h2>
     <p class="section-desc">May your days be as lovely as your smile, and may life always give you reasons to celebrate.</p>
     <div class="gold-line"></div><p class="script" style="font-size:1.3rem">Always, with love ♥</p>
-    <button class="cta secondary" onclick="replayStory()">Replay our little story ↻</button>
+    <button class="cta secondary" id="replayBook" onclick="replayStory()">Replay our little story ↻</button>
   </div>
 </section>
 </main>
 
 <footer class="footer">A LITTLE SURPRISE · MADE WITH <strong>♥</strong> · FOREVER YOURS, MERI LADLI</footer>
 
-<aside class="song-modal hidden" id="songModal" aria-label="Music player">
-  <div class="song-title"><span>♫ &nbsp; Maann ki taraf se</span><button onclick="toggleSong()" aria-label="Close music player">×</button></div>
-  <div class="song-frame" id="songFrame"><div id="songSleeve"><small>FOR LADLI &nbsp;·&nbsp; 19 DECEMBER</small><h3>Happy Birthday</h3><span>Ishq Forever &nbsp;·&nbsp; Nakash Aziz</span></div></div>
-  <button class="cta track-action" id="previewStart" onclick="playPreview()">Yahin suno · 30-sec preview ▶</button>
-  <audio id="songAudio" controls hidden preload="none" aria-label="Happy Birthday — Apple Music audio preview" data-src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b8/8a/ea/b88aea69-07c0-0575-eaa6-390bfca500bd/mzaf_11538962271002193536.plus.aac.p.m4a"></audio>
-  <p class="song-note" id="audioNotice" role="status" hidden></p>
-  <button class="cta secondary track-action" id="songLoad" onclick="toggleTrack()">Poora gaana · Video ▶</button>
-  <p class="song-note">Poora gaana: <a id="songSource" href="https://www.youtube.com/watch?v=3CkPtuxb6FA" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://music.apple.com/in/album/happy-birthday/1529548654?i=1529548837" target="_blank" rel="noopener">Apple Music ↗</a></p>
-</aside>
+<audio id="birthdayMusic" src="assets/birthday-wish.mp3" data-intro-end="9.6" preload="auto" autoplay hidden></audio>
 
+<script src="soundtrack.js"></script>
 <script src="chapters.js"></script>
 <script>
 const memories=Array.from(document.querySelectorAll('.memory-card'));
@@ -408,46 +393,8 @@ function celebrate(count){
  }
 }
 const fallStyle=document.createElement('style');fallStyle.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(480deg);opacity:0}}';document.head.appendChild(fallStyle);
-let songOpener;
-function toggleSong(opener){
- const closed=document.getElementById('songModal').classList.toggle('hidden'),toggle=document.getElementById('songToggle');
- if(!closed)songOpener=opener||toggle;
- for(const button of [toggle,document.getElementById('giftSong')])button.setAttribute('aria-expanded',String(!closed));
- document.getElementById('chapterMenu').open=false;
- (closed?(songOpener?.getClientRects().length?songOpener:toggle):document.querySelector('#songModal button')).focus({preventScroll:true});
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('songModal').classList.contains('hidden'))toggleSong()});
-function stopPreview(){
- const audio=document.getElementById('songAudio');
- if(audio.hasAttribute('src')){audio.pause();audio.removeAttribute('src');audio.load()}
- audio.hidden=true;document.getElementById('previewStart').hidden=false;document.getElementById('audioNotice').hidden=true;
-}
-function playPreview(){
- if(document.querySelector('#songFrame iframe'))toggleTrack();
- const audio=document.getElementById('songAudio'),notice=document.getElementById('audioNotice');
- const button=document.getElementById('previewStart');
- audio.src=audio.dataset.src;audio.hidden=false;button.hidden=true;notice.hidden=true;
- audio.focus({preventScroll:true});
- audio.play().catch(error=>{
-  if(error.name==='AbortError'||audio.hidden)return;
-  notice.textContent=error.name==='NotAllowedError'?'Audio player mein Play dabao.':'Preview nahi chal raha? Neeche poore gaane ka link hai.';
-  notice.hidden=false;
- });
-}
-function toggleTrack(){
- const frame=document.getElementById('songFrame'),player=frame.querySelector('iframe');
- const sleeve=document.getElementById('songSleeve'),button=document.getElementById('songLoad');
- if(player){player.remove();sleeve.hidden=false;button.textContent='Poora gaana · Video ▶';return}
- stopPreview();
- const video=new URL(document.getElementById('songSource').href).searchParams.get('v');
- const embed=document.createElement('iframe');
- embed.title='Happy Birthday from Ishq Forever — Nakash Aziz, Zee Music Company';
- embed.allow='autoplay; encrypted-media; picture-in-picture';embed.allowFullscreen=true;
- embed.referrerPolicy='strict-origin-when-cross-origin';
- embed.src='https://www.youtube-nocookie.com/embed/'+video+'?autoplay=1&playsinline=1&rel=0';
- sleeve.hidden=true;frame.append(embed);button.textContent='Stop song ■';
-}
 function replayStory(){
+ birthdaySoundtrack.restart();
  clearTimeout(letterTimer);clearTimeout(giftTimer);
  document.getElementById('giftMessage').classList.add('hidden');document.getElementById('giftBox').classList.remove('open');document.getElementById('giftBox').setAttribute('aria-expanded','false');
  document.getElementById('loveLetter').classList.add('hidden');document.querySelector('.letter-stage').hidden=false;document.getElementById('envelopeButton').classList.remove('opened');document.getElementById('envelopeButton').setAttribute('aria-expanded','false');

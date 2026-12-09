@@ -11,7 +11,7 @@ A cinematic birthday surprise for Muskaan (Ladli), for **19 December 2026**.
 - Countdown to midnight IST on 19 December 2026
 - Tap-to-open Hindi birthday letter
 - Animated gift reveal and closing wish
-- Birthday dedication: “Happy Birthday” from *Ishq Forever*, sung by Nakash Aziz
+- An original birthday greeting and romantic soundtrack embedded in the book
 
 ## Turning the page
 
@@ -25,6 +25,8 @@ The chapter menu revisits unlocked sections. Existing direct links (such as `#qu
 - `chapters.js` — chapter unlocking, progress and direct navigation
 - `chapters.css` — chapter controls and mobile layout
 - `book.css` — bound cover, album prints, paper folds and reduced-motion styling
+- `soundtrack.js` — cover autoplay, first-tap handoff and replay
+- `assets/birthday-wish.mp3` — the complete birthday recording, including the opening greeting
 - `assets/hero-cinematic.webp` — hero background
 - `assets/memories.webp` — 2×2 gallery image sprite
 - `.nojekyll` — serves static files without Jekyll processing
@@ -35,7 +37,7 @@ The gallery images are fictional AI-generated placeholders, not actual photos of
 
 ## Music
 
-The cover and the opened gift share a player for “Happy Birthday” from *Ishq Forever*. **Yahin suno** streams the [official Apple Music preview](https://music.apple.com/in/album/happy-birthday/1529548654?i=1529548837) with native audio controls. **Poora gaana** loads [Zee Music Company’s full video](https://www.youtube.com/watch?v=3CkPtuxb6FA); **Stop song** unloads it. Switching sources stops the other one. Direct links remain available if an embed is restricted. Neither provider is contacted until the visitor chooses to listen. No audio is stored in the repository.
+The 55-second original recording begins with a 9.6-second synthesized vocal greeting: “Happy happy birthday, happy birthday, happy happy birthday to you.” On arrival the cover tries to play that greeting once. The first tap on **Mere liye kholo** (or the first control used on a direct chapter link) continues the same recording without restarting it. Browsers that require a gesture for audible playback start from the first word on that tap. No extra tap, third-party player, or on-page play/pause controls are involved. The music plays through chapter changes and finishes once; replaying the book brings back the greeting.
 
 ## Deployment
 

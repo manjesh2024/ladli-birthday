@@ -7,10 +7,10 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
   padding-top: var(--safe-top);
   padding-inline: max(clamp(12px, 4vw, 64px), env(safe-area-inset-left)) max(clamp(12px, 4vw, 64px), env(safe-area-inset-right));
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   gap: 8px;
 }
-.topbar .music-btn { justify-self: end; min-height: 44px; }
+.topbar .brand { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
 .chapter-menu { position: relative; font-family: Arial, sans-serif; }
 .chapter-menu summary {
   display: flex; align-items: center; justify-content: center; gap: .75rem;
@@ -26,7 +26,7 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
 .chapter-menu i { font-style: normal; color: var(--gold); }
 .chapter-menu[open] i { transform: rotate(180deg); }
 #chapterLinks {
-  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  position: absolute; top: calc(100% + 6px); right: 0;
   width: min(230px, 86vw); max-height: calc(100svh - var(--bar) - var(--safe-top) - 16px);
   overflow: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--line);
   border-radius: 10px; background: #1c0d19; box-shadow: var(--shadow);
@@ -51,8 +51,6 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
 .quiz-option:hover:not(:disabled) { transform: none; }
 .timebox { text-align: center; font-variant-numeric: tabular-nums; }
 .letter { white-space: normal; }
-.song-modal { top: calc(var(--bar) + var(--safe-top) + 8px); max-height: calc(100svh - var(--bar) - var(--safe-top) - 18px); overflow: auto; }
-.song-title button { min-width: 44px; min-height: 44px; }
 #wishes { background: radial-gradient(ellipse at center, #4a1b32 0, transparent 70%); }
 #wishes .section-head { margin: auto; }
 .footer { padding-bottom: max(42px, env(safe-area-inset-bottom)); }
@@ -82,8 +80,6 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
 }
 @media (max-width: 540px) {
   .topbar .brand { font-size: 1rem; }
-  .music-btn > span:last-child { display: none; }
-  .topbar .music-btn { width: 44px; justify-content: center; padding: 0; }
   .chapter-menu summary { padding-inline: 4px; gap: 6px; }
   .eyebrow { letter-spacing: .18em; line-height: 1.55; }
   /* The landscape artwork has a dark centre. Frame the whole scene above the
@@ -111,17 +107,3 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
 .cover-lining strong { font: italic 2.4rem Georgia, serif; }
 .cover-lining small { letter-spacing: .22em; }
 .hero-core[data-opening] > .hero-panel { transform-origin: left center; backface-visibility: hidden; }
-#songModal { border-radius: 4px 12px 12px 4px; }
-#songFrame { width: 100%; padding: 0; border: 1px solid #b6875e70; grid-template-columns: minmax(0, 1fr); }
-#songFrame:has(iframe) { aspect-ratio: auto; height: 202px; }
-#songFrame iframe { min-width: 0; }
-.track-action, #songAudio { width: 100%; margin-top: 10px; }
-#songSleeve {
-  width: 100%; height: 100%; display: grid; align-content: center; gap: 5px;
-  background: radial-gradient(ellipse at 70% 8%, #8a4852, transparent 60%), #421d31;
-  color: #f2d6ae;
-}
-#songSleeve small { font-size: .6rem; letter-spacing: .16em; }
-#songSleeve h3 { margin: 4px 0; font: italic 2.15rem Georgia, serif; }
-#songSleeve span { color: #f8e3dc; }
-#songModal .song-note a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 5px; color: var(--gold2); text-decoration: underline; }
