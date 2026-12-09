@@ -137,12 +137,6 @@ const journey = (() => {
       from.animate([{opacity: 1}, {opacity: 1, offset: .84}, {opacity: 0}], timing),
       chapter.animate([{opacity: 0}, {opacity: .86, offset: .43}, {opacity: 1}], timing)
     ];
-    if (from.id === 'home') {
-      // The desktop photo is on the table, not printed on the turning cover.
-      for (const prop of from.querySelectorAll('.hero-bg, .hero-vignette')) {
-        animations.push(prop.animate([{opacity: 1}, {opacity: 0}], {duration: 240, fill: 'both'}));
-      }
-    }
     const thisTurn = turn = {from, to: chapter, sheet, shade, back, animations};
     Promise.all(animations.map(a => a.finished)).then(() => {
       if (turn === thisTurn) clearTurn();

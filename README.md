@@ -7,7 +7,7 @@ Share the [birthday QR card](invitation/Muskaan-Birthday-QR.png) to open the [li
 ## Included experience
 
 - Burgundy, rose and antique-gold cinematic theme
-- A hinged rose-glass cover with a faceted heart, frosted numbered pages and a mobile chapter menu
+- A single centered rose-glass book with Muskaan’s portrait mounted on its hinged cover, frosted numbered pages and a mobile chapter menu
 - Ten personal birthday portraits, each with a handwritten-style dedication for Muskaan
 - Three story chapters and an interactive mini quiz
 - Countdown to midnight IST on 19 December 2026
@@ -32,8 +32,8 @@ The chapter menu revisits unlocked sections. Existing direct links (such as `#qu
 - `soundtrack.js` — cover autoplay, first-tap handoff and replay
 - `assets/birthday-wish.mp3` — the short sung cover greeting
 - `assets/Meri_Laadli.mp3` — the dedication played after opening the book
-- `assets/hero-cinematic.webp` — hero background
 - `assets/memories/01.webp` through `10.webp` — individually framed album photos
+- `assets/memories/05.webp` is also used on the welcome cover; it turns with the book
 - `.nojekyll` — serves static files without Jekyll processing
 
 ## Personalise the gallery

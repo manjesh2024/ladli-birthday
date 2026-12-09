@@ -92,13 +92,10 @@ button, a, summary { -webkit-tap-highlight-color: rgba(195, 106, 142, .25); }
     radial-gradient(ellipse farthest-side at 100% 70%, transparent 74%, #ddc9ff26 75%, transparent 77%) 100% 88% / 55% 60% no-repeat;
 }
 
-/* On small screens the same illustration is tipped into the cover itself.
-   At reading-table widths its mount sits alongside the book, at print size. */
-.hero-bg { display: none; }
 .hero-core {
   position: relative;
   isolation: isolate;
-  width: min(100%, 25.75rem);
+  width: min(100%, clamp(27rem, 38vw, 36rem));
   transform: perspective(1050px) rotateY(calc(var(--case-tilt) + var(--look-x, 0deg))) rotateX(calc(2deg + var(--look-y, 0deg))) rotateZ(-1deg);
   transform-style: flat;
   will-change: auto;
@@ -180,22 +177,43 @@ button, a, summary { -webkit-tap-highlight-color: rgba(195, 106, 142, .25); }
   text-shadow: none;
   text-wrap: balance;
 }
-.hero-panel .cover-stamp {
+.cover-portrait {
+  position: relative;
+  width: clamp(8.5rem, 21svh, 13rem);
+  margin: clamp(13px, 2svh, 23px) auto 18px;
+  padding: 4px;
+  border: 1px solid #e6b692;
+  border-radius: 48% 48% 8px 8px / 24% 24% 8px 8px;
+  background: linear-gradient(132deg, #aa745c, #ffebc4 26%, #bb8468 58%, #f5d6a5);
+  box-shadow: inset 0 0 0 1px #fff3d280, 0 4px 12px #280c2066;
+}
+.cover-portrait img {
   display: block;
-  width: clamp(86px, 15vh, 122px);
+  width: 100%;
   height: auto;
-  margin: clamp(8px, 1.8vh, 16px) auto 4px;
+  aspect-ratio: 4 / 5;
+  border-radius: inherit;
+}
+.cover-portrait .cover-stamp {
+  display: block;
+  position: absolute;
+  width: clamp(38px, 5svh, 52px);
+  height: auto;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
   overflow: visible;
-  filter: drop-shadow(0 4px 2px #2609219e);
+  filter: drop-shadow(0 2px 2px #2609219e);
 }
 .hero h1 {
   margin: 0 auto;
-  font: 400 clamp(4.05rem, 17vw, 6.35rem)/.98 var(--book-serif);
+  font: 400 clamp(3.2rem, 7vw, 5.85rem)/1.02 var(--book-serif);
   letter-spacing: -.055em;
   transform: none;
   text-shadow: none;
 }
 .hero h1 span {
+  display: inline-block;
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
@@ -204,7 +222,7 @@ button, a, summary { -webkit-tap-highlight-color: rgba(195, 106, 142, .25); }
   font-style: normal;
 }
 .hero h1 span:first-child {
-  font-size: .56em;
+  font-size: .74em;
   font-style: italic;
   letter-spacing: -.035em;
 }
@@ -220,14 +238,10 @@ button, a, summary { -webkit-tap-highlight-color: rgba(195, 106, 142, .25); }
 .cover-date::after {
   content: "";
   display: block;
-  width: clamp(105px, 32vw, 144px);
-  aspect-ratio: 2.15;
-  margin: 13px auto 0;
-  border: 2px solid #e8cfaa;
-  outline: 1px solid #bb8b62;
-  outline-offset: 2px;
-  background: #472535 url("assets/hero-cinematic.webp") center / cover no-repeat;
-  box-shadow: 0 2px 5px #27101a6b;
+  width: 52px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, #e8ca9d, transparent);
 }
 .hero .hero-copy {
   margin: clamp(13px, 2.1vh, 22px) auto;
@@ -689,41 +703,6 @@ main > [data-chapter].departing {
 .section-head.reveal { opacity: 1; transform: none; transition: none; }
 
 @media (min-width: 56rem) {
-  .hero {
-    grid-template-columns: minmax(0, 22rem) minmax(0, 27.5rem);
-    justify-content: center;
-    column-gap: clamp(20px, 5vw, 76px);
-    padding-inline: 5vw;
-  }
-  .hero-bg {
-    display: block;
-    grid-column: 1;
-    grid-row: 1;
-    align-self: center;
-    position: relative;
-    inset: auto;
-    z-index: 0;
-    width: 95%;
-    height: auto;
-    aspect-ratio: 359 / 240;
-    border: 10px solid #efdfc3;
-    border-bottom-width: 21px;
-    background: #4a2d36 url("assets/hero-cinematic.webp") center / cover no-repeat;
-    transform: rotate(-5deg);
-    box-shadow: 0 0 0 1px #bda485, 0 1px 3px #1c1015, 1px 14px 25px #0d070ea8;
-    will-change: auto;
-    pointer-events: none;
-  }
-  .hero-core { grid-column: 2; grid-row: 1; width: 100%; }
-  .cover-date::after {
-    width: 42px;
-    height: 1px;
-    border: 0;
-    outline: 0;
-    margin-top: 16px;
-    background: #d3af76;
-    box-shadow: none;
-  }
   .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 380px) {
@@ -737,16 +716,29 @@ main > [data-chapter].departing {
 @media (max-height: 670px) {
   .hero { padding-top: calc(var(--bar) + var(--safe-top) + 15px); }
   .hero-panel { padding-block: 21px; }
-  .hero-panel .cover-stamp { width: 78px; height: auto; margin-block: 6px 2px; }
+  .cover-portrait { width: 6.7rem; margin-block: 9px 13px; }
   .hero .hero-copy { margin-block: 11px; }
   .hero-panel .cover-edition { margin-top: 9px; }
   .cover-date::after { margin-top: 9px; }
 }
-@media (orientation: landscape) and (max-height: 510px) and (min-width: 32rem) and (max-width: 55.999rem) {
-  .hero-core { width: min(100%, 31rem); }
-  .hero h1 span { display: inline-block; vertical-align: baseline; }
-  .hero h1 { font-size: 3.75rem; }
-  .cover-date::after { width: 92px; }
+@media (orientation: landscape) and (max-height: 510px) and (min-width: 32rem) {
+  .hero-core { width: min(100%, 39rem); }
+  .hero-panel {
+    display: grid;
+    grid-template-columns: minmax(0, .66fr) minmax(0, 1.34fr);
+    grid-template-areas: "portrait edition" "portrait title" "portrait date" "portrait note" "portrait open" "portrait signature";
+    column-gap: 12px;
+    align-items: center;
+    justify-items: center;
+  }
+  .cover-portrait { grid-area: portrait; width: min(100%, 9rem); }
+  .hero-panel .eyebrow { grid-area: edition; }
+  .hero h1 { grid-area: title; font-size: 3.15rem; }
+  .hero-panel .cover-date { grid-area: date; margin: 3px 0; }
+  .cover-date::after { content: none; }
+  .hero .hero-copy { grid-area: note; margin-block: 5px 8px; }
+  .hero .hero-cta { grid-area: open; }
+  .hero-panel .cover-edition { grid-area: signature; }
 }
 @media (hover: hover) and (pointer: fine) {
   html { scrollbar-gutter: stable; }

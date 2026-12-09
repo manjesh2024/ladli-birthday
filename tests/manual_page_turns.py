@@ -39,6 +39,17 @@ def check(page, engine):
         only(name)
         assert page.url.split("#")[-1] == name or (name == "home" and "#" not in page.url)
 
+    cover = loc("#home .hero-panel")
+    portrait = cover.locator(".cover-portrait img")
+    expect(loc("#home img")).to_have_count(1)
+    portrait.evaluate("img => img.decode()")
+    assert portrait.evaluate("img => img.naturalWidth === 720 && img.naturalHeight === 900 && !!img.alt")
+    assert cover.evaluate("""el => {
+        const panel = el.getBoundingClientRect();
+        const button = el.querySelector('.hero-cta').getBoundingClientRect();
+        return Math.abs((panel.left + panel.right - innerWidth) / 2) < innerWidth * .045 &&
+            button.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth;
+    }""")
     scroll_without_turning("home")
     wait_for_track("birthday-wish.mp3", playing=False)
     loc("#chapterMenu summary").click()

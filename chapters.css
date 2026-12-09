@@ -82,16 +82,7 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
   .topbar .brand { font-size: 1rem; }
   .chapter-menu summary { padding-inline: 4px; gap: 6px; }
   .eyebrow { letter-spacing: .18em; line-height: 1.55; }
-  /* The landscape artwork has a dark centre. Frame the whole scene above the
-     invitation on phones rather than cropping both illuminated edges away. */
   .hero { background: #100811; perspective: none; }
-  .hero-bg {
-    inset: calc(var(--bar) + var(--safe-top)) 0 auto;
-    height: clamp(205px, 66vw, 350px);
-    background: linear-gradient(180deg, #10081118, #10081130 44%, #100811),
-                url("assets/hero-cinematic.webp") center / cover no-repeat;
-    transform: none; will-change: auto;
-  }
   .hero-core { transform-style: flat; will-change: auto; }
   .hero-panel, .hero-panel h1, .hero-panel p, .hero-cta, .hero-cta:hover { transform: none; }
 }
