@@ -2,6 +2,8 @@
 
 A cinematic birthday surprise for Muskaan (Ladli), for **19 December 2026**.
 
+Share the [birthday QR card](invitation/Muskaan-Birthday-QR.png) to open the [live book](https://manjesh2024.github.io/ladli-birthday/). The [editable SVG](invitation/Muskaan-Birthday-QR.svg) includes the QR itself.
+
 ## Included experience
 
 - Burgundy, rose and antique-gold cinematic theme
