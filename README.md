@@ -6,7 +6,7 @@ A cinematic birthday surprise for Muskaan (Ladli), for **19 December 2026**.
 
 - Burgundy, rose and antique-gold cinematic theme
 - A hinged rose-glass cover with a faceted heart, frosted numbered pages and a mobile chapter menu
-- Four-frame swipeable memories gallery (fictional AI placeholders)
+- Ten personal birthday portraits, each with a handwritten-style dedication for Muskaan
 - Three story chapters and an interactive mini quiz
 - Countdown to midnight IST on 19 December 2026
 - Tap-to-open Hindi birthday letter
@@ -29,12 +29,12 @@ The chapter menu revisits unlocked sections. Existing direct links (such as `#qu
 - `assets/birthday-wish.mp3` — the short sung cover greeting
 - `assets/Meri_Laadli.mp3` — the dedication played after opening the book
 - `assets/hero-cinematic.webp` — hero background
-- `assets/memories.webp` — 2×2 gallery image sprite
+- `assets/memories/01.webp` through `10.webp` — individually framed album photos
 - `.nojekyll` — serves static files without Jekyll processing
 
 ## Personalise the gallery
 
-The gallery images are fictional AI-generated placeholders, not actual photos of Muskaan. Replace the four quadrants in `assets/memories.webp` with real photos before sharing the surprise. Replace `assets/hero-cinematic.webp` too if you prefer a personal hero image. Keep the filenames unchanged.
+Each memory is a `<figure>` in the Memories chapter in `index.html`. Its `img` describes the photo and its `figcaption` holds the title and personal quote. To add a memory, add a 4:5 portrait to `assets/memories/` and another figure; numbering, navigation and Replay follow the figure order. Photos are framed before export (720 × 900 WebP) so their composition stays the same on phones and desktops.
 
 ## Music
 

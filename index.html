@@ -53,8 +53,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 .memory-card{display:none;width:min(500px,100%);position:relative;padding:11px 11px 20px;border:1px solid #efc58a88;background:linear-gradient(145deg,#422033,#160d17 70%);box-shadow:0 30px 85px #000a,inset 0 1px #fff4;transform-style:preserve-3d;animation:cardReveal .8s var(--ease) both;backface-visibility:hidden}
 .memory-card.active{display:block}
 .memory-card:before{content:"";position:absolute;inset:7px;border:1px solid #f1c68d40;pointer-events:none;transform:translateZ(10px)}
-.memory-img{width:100%;height:320px;display:block;background-image:url("assets/memories.webp");background-size:200% 200%;background-repeat:no-repeat;filter:saturate(.93);transform:translateZ(18px);box-shadow:0 12px 25px #0005}
-.memory-1{background-position:0 0}.memory-2{background-position:100% 0}.memory-3{background-position:0 100%}.memory-4{background-position:100% 100%}
+.memory-img{width:100%;display:block;box-shadow:0 12px 25px #0005}
 .memory-caption{text-align:center;padding:17px 8px 2px;transform:translateZ(28px)}
 .memory-caption small{font:.59rem Arial,sans-serif;color:var(--gold);letter-spacing:.22em}.memory-caption h3{font-weight:400;font-size:1.2rem;margin:9px 0 5px}.memory-caption p{font:.75rem/1.55 Arial,sans-serif;color:var(--muted);margin:0}
 .carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
@@ -178,26 +177,62 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 <section class="section memories-section" id="memories" data-chapter="Memories" hidden>
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">LITTLE PIECES OF US</div>
-      <h2>Memories that <span class="script">glow.</span></h2>
-      <p class="section-desc">Chaar tasveerein, ek chhota sa album. Swipe karke ek-ek yaad palto.</p>
+      <div class="eyebrow">MUSKAAN KE NAAM · A PHOTO LETTER</div>
+      <h2>Tum, <span class="script">meri nazar se.</span></h2>
+      <p class="section-desc">Ladli, har tasveer ke neeche woh baat likhi hai jo tumhe dekhkar mere dil mein aayi.</p>
     </div>
     <div class="carousel reveal" id="memoryCarousel">
       <div class="memory-stage">
-        <article class="memory-card active"><div class="memory-img memory-1" role="img" aria-label="Romantic sunset memory artwork"></div><div class="memory-caption"><small>MEMORY 01 · 04</small><h3>That familiar smile</h3><p>A moment I wish I could keep on repeat.</p></div></article>
-        <article class="memory-card"><div class="memory-img memory-2" role="img" aria-label="Romantic memory artwork"></div><div class="memory-caption"><small>MEMORY 02 · 04</small><h3>My favourite frame</h3><p>One more memory to hold close.</p></div></article>
-        <article class="memory-card"><div class="memory-img memory-3" role="img" aria-label="Couple together memory artwork"></div><div class="memory-caption"><small>MEMORY 03 · 04</small><h3>Our silly moments</h3><p>The unplanned ones are the best.</p></div></article>
-        <article class="memory-card"><div class="memory-img memory-4" role="img" aria-label="Silhouette at sunset memory artwork"></div><div class="memory-caption"><small>MEMORY 04 · 04</small><h3>More to come</h3><p>So many chapters still waiting.</p></div></article>
+        <figure class="memory-card active">
+          <div class="memory-img"><img src="assets/memories/01.webp" width="720" height="900" loading="lazy" alt="Muskaan smiling under strings of golden lights"></div>
+          <figcaption class="memory-caption"><small></small><h3>Itni saari roshni</h3><blockquote>“Peechhe kitni lights thi, yaad nahi. Tumhari woh hansi? Bilkul yaad hai.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/02.webp" width="720" height="900" loading="lazy" alt="A selfie together beside a gold arch, Muskaan smiling at the camera"></div>
+          <figcaption class="memory-caption"><small></small><h3>Thodi si jagah</h3><blockquote>“Selfie mein mere bagal ki woh chhoti si jagah dekhi? Wahan tum hi achchi lagti ho.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/03.webp" width="720" height="900" loading="lazy" alt="Muskaan in a pink dupatta by a desk"></div>
+          <figcaption class="memory-caption"><small></small><h3>Gulaabi sa ek pal</h3><blockquote>“Yeh din calendar pe khaas nahi tha. Phir tumhari yeh tasveer dekhi aur ise sambhaal liya.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/04.webp" width="720" height="900" loading="lazy" alt="Muskaan looking back over her shoulder under the lights"></div>
+          <figcaption class="memory-caption"><small></small><h3>Ek baar mud kar</h3><blockquote>“Iss photo ko dekhkar ab bhi dil karta hai bolun: Ladli, zara phir se mudna.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/05.webp" width="720" height="900" loading="lazy" alt="A close portrait of Muskaan grinning in pink and white"></div>
+          <figcaption class="memory-caption"><small></small><h3>Naam bilkul sahi hai</h3><blockquote>“Kisine tumhara naam bade pyaar se rakha hoga. ‘Muskaan’ bolta hoon toh meri bhi aa jaati hai.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/06.webp" width="720" height="900" loading="lazy" alt="Muskaan holding her dupatta beside a sunlit window and green plant"></div>
+          <figcaption class="memory-caption"><small></small><h3>Khidki wali dhoop</h3><blockquote>“Kaash main us khidki ke paas ek kursi kheench leta. Tum bolti rehti, main sunta rehta.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/07.webp" width="720" height="900" loading="lazy" alt="A shoulder-to-shoulder selfie together in pink and yellow"></div>
+          <figcaption class="memory-caption"><small></small><h3>Gulaabi aur peela</h3><blockquote>“Tum gulaabi mein, main peele mein. Rang match nahi kiye the, par dekho toh kitni pyaari jodi hai.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/08.webp" width="720" height="900" loading="lazy" alt="Muskaan standing beneath a little hanging decoration"></div>
+          <figcaption class="memory-caption"><small></small><h3>Tumhari baari</h3><blockquote>“Aaj ek wish sirf apne liye maangna, Ladli. Aur jab woh poori ho, mujhe zaroor batana.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/09.webp" width="720" height="900" loading="lazy" alt="Muskaan smiling with her hair loose over her pink dupatta"></div>
+          <figcaption class="memory-caption"><small></small><h3>Bas ek aur</h3><blockquote>“Ek jaisi hain, koi kahega. Mujhe dono rakhni hain. Har baar tum zara alag hansti ho.”</blockquote></figcaption>
+        </figure>
+        <figure class="memory-card">
+          <div class="memory-img"><img src="assets/memories/10.webp" width="720" height="900" loading="lazy" alt="Muskaan in blue, with a red bindi and a little smile"></div>
+          <figcaption class="memory-caption"><small></small><h3>Meri birthday girl</h3><blockquote>“Neela tum par bahut pyaara lagta hai. Aur haan, yeh aakhri photo hai, aakhri wish nahi. Happy birthday, meri Ladli!”</blockquote></figcaption>
+        </figure>
       </div>
       <div class="carousel-controls">
         <button class="circle-btn" onclick="prevMemory()" aria-label="Previous memory">‹</button>
         <div class="dots" id="memoryDots" aria-label="Choose memory"></div>
         <button class="circle-btn" onclick="nextMemory()" aria-label="Next memory">›</button>
       </div>
-      <p class="mobile-hint">SWIPE LEFT OR RIGHT · <span id="memoryPosition">1 / 4</span></p>
+      <p class="mobile-hint">SWIPE YA TEER DABAO · <span id="memoryPosition" role="status" aria-atomic="true"></span></p>
     </div>
     <div class="gold-line"></div>
-    <p class="timeline-note reveal">♥ &nbsp; Every memory is a favourite. &nbsp; ♥</p>
+    <p class="timeline-note reveal">Tumhare agle birthday tak, aur kitni tasveerein jodenge? ♥ — Maann</p>
   </div>
 </section>
 
@@ -320,7 +355,13 @@ function renderMemories(){
  const pos=document.getElementById('memoryPosition');if(pos)pos.textContent=(memoryIndex+1)+' / '+memories.length;
 }
 const dots=document.getElementById('memoryDots');
-memories.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.setAttribute('aria-label','Show memory '+(i+1));b.onclick=()=>{memoryIndex=i;renderMemories()};dots.appendChild(b)});
+memories.forEach((card,i)=>{
+ const title=card.querySelector('h3').textContent;
+ card.querySelector('figcaption small').textContent='YAAD '+String(i+1).padStart(2,'0')+' / '+memories.length;
+ const b=document.createElement('button');b.type='button';b.className='dot';
+ b.setAttribute('aria-label',`Show memory ${i+1}: ${title}`);
+ b.onclick=()=>{memoryIndex=i;renderMemories()};dots.appendChild(b);
+});
 function nextMemory(){memoryIndex=(memoryIndex+1)%memories.length;renderMemories()}
 function prevMemory(){memoryIndex=(memoryIndex+memories.length-1)%memories.length;renderMemories()}
 renderMemories();

@@ -312,8 +312,8 @@
   outline-offset: 3px;
 }
 
-/* Four small mounted prints. The source tiles are just 128px square; keep the
-   image modest even on wide screens, and give the caption its own paper. */
+/* Portraits are already composed at 4:5; the mount never crops a face or
+   lays text across it. Each dedication has its own space below the print. */
 .memory-stage {
   min-height: 0;
   padding: 5px 4px 8px;
@@ -321,7 +321,7 @@
 }
 .memory-stage::before { content: none; }
 .memory-card {
-  width: min(100%, 17.25rem);
+  width: min(100%, 21rem);
   margin: 0;
   padding: 13px 13px 16px;
   border: 1px solid #fff9f5;
@@ -336,14 +336,14 @@
 .memory-img {
   position: relative;
   width: 100%;
-  max-width: 11.75rem;
   margin: 0 auto;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   filter: none;
   transform: none;
   box-shadow: 0 0 0 1px #3a272333;
 }
+.memory-img img { display: block; width: 100%; height: auto; }
 .memory-img::after {
   content: "";
   position: absolute;
@@ -365,16 +365,26 @@
   background: linear-gradient(128deg, #ffecf324, transparent 26% 62%, #fff8f21e 63%, transparent 79%);
   box-shadow: inset 0 1px 2px #fff9;
 }
-.memory-caption { padding: 13px 3px 0; transform: none; }
+.memory-caption { padding: 15px 3px 0; min-height: 8.6rem; transform: none; }
 .memory-caption h3 {
   margin: 5px 0;
   color: var(--book-ink);
   font: italic 1.35rem/1.22 var(--book-serif);
 }
-.memory-caption p {
-  margin: 0;
-  color: var(--book-pencil);
-  font: .84rem/1.45 var(--book-sans);
+.memory-caption blockquote {
+  margin: 6px auto 0;
+  color: var(--book-ink);
+  font: .99rem/1.48 var(--book-serif);
+  text-wrap: pretty;
+}
+@media (min-width: 46rem) {
+  .memory-card { width: min(100%, 38rem); padding: 14px; }
+  .memory-card.active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .memory-caption { padding: 12px clamp(14px, 2.4vw, 32px); min-height: 0; }
+  .memory-caption::after { content: "♥"; display: block; margin-top: 16px; color: var(--book-rubric); }
+}
+@media (min-width: 46rem) and (max-height: 510px) {
+  .memory-card { width: min(100%, 31rem); }
 }
 @keyframes print-settle {
   from { opacity: .55; transform: perspective(760px) rotateY(-26deg) rotateX(7deg) translateY(8px); }
@@ -386,8 +396,12 @@
   border-radius: 50%;
   font: 1.5rem/1 var(--book-serif);
 }
-.dots { min-width: 0; flex: 0 1 176px; }
-.dots .dot { flex: 0 1 44px; min-width: 0; }
+.dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0; min-width: 0; flex: 0 1 25rem; }
+.dots .dot { width: 100%; min-width: 0; }
+@media (max-width: 560px) {
+  .dots { grid-template-columns: repeat(5, minmax(0, 1fr)); flex-basis: 12.5rem; }
+  .dots .dot { height: 32px; }
+}
 .dot::after { background: #a38a79; }
 .dot.active::after { background: var(--book-rubric); box-shadow: none; }
 .mobile-hint {

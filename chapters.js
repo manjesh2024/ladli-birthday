@@ -8,7 +8,7 @@ const journey = (() => {
   // WebKit's later scroll restoration can otherwise put #letter back at the cover.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const hints = {
-    memories: 'Explore all four memories, or turn the page now.',
+    memories: 'Album yahin rahega. Jab mann kare, agla panna kholo.',
     story: 'Take your time with these little chapters.',
     quiz: 'Play all three questions, or save the game for later.',
     birthday: 'No need to wait for midnight to open your letter.',

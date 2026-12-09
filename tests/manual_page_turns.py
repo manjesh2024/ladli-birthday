@@ -51,8 +51,34 @@ def check(page, engine):
     for idx, name in enumerate(PAGES[1:], 1):
         only(name)
         if name == "memories":
-            for i in range(1, 4):
+            expect(loc(".dot")).to_have_count(10)
+            quotes, images = set(), set()
+            for i in range(10):
                 loc(".dot").nth(i).click()
+                expect(loc("#memoryPosition")).to_have_text(f"{i + 1} / 10")
+                card = loc(".memory-card:visible")
+                expect(card).to_have_count(1)
+                img = card.locator("img")
+                img.evaluate("img => img.decode()")
+                assert img.evaluate("img => img.naturalWidth === 720 && img.naturalHeight === 900 && !!img.alt")
+                images.add(img.get_attribute("src"))
+                quote = card.locator("blockquote")
+                quotes.add(quote.inner_text())
+                # Read both rectangles in the same frame after the 3-D turn.
+                assert card.evaluate("""async card => {
+                    await Promise.all(card.getAnimations().map(a => a.finished));
+                    const img = card.querySelector('img').getBoundingClientRect();
+                    const q = card.querySelector('blockquote').getBoundingClientRect();
+                    return img.bottom <= q.top + 1 || img.right <= q.left + 1;
+                }""")
+                assert loc(".dot").nth(i).bounding_box()["width"] >= 24
+            assert len(quotes) == len(images) == 10 and "" not in quotes
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            loc('[aria-label="Next memory"]').click()
+            expect(loc("#memoryPosition")).to_have_text("1 / 10")
+            loc('[aria-label="Previous memory"]').click()
+            expect(loc("#memoryPosition")).to_have_text("10 / 10")
+            only("memories")
         elif name == "quiz":
             for answer in (0, 2, 1):
                 loc(".quiz-option").nth(answer).click()
@@ -74,7 +100,7 @@ def check(page, engine):
     loc("#chapterMenu summary").click()
     loc('#chapterLinks [href="#memories"]').click()
     only("memories")
-    expect(loc("#memoryPosition")).to_have_text("4 / 4")
+    expect(loc("#memoryPosition")).to_have_text("10 / 10")
     scroll_without_turning("memories")
     page.go_back()
     only("wishes")
@@ -83,7 +109,7 @@ def check(page, engine):
     only("home")
     wait_for_track("birthday-wish.mp3")
     expect(loc("#chapterLinks a[href]")).to_have_count(1)
-    expect(loc("#memoryPosition")).to_have_text("1 / 4")
+    expect(loc("#memoryPosition")).to_have_text("1 / 10")
     expect(loc("#quizCounter")).to_have_text("QUESTION 01 · 03")
     expect(loc("#quizScore")).to_have_text("0 / 3")
     expect(loc("#quizNext")).to_be_disabled()
