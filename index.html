@@ -137,19 +137,22 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 @media(max-width:400px){.brand{font-size:1.05rem}.music-btn{padding:7px 9px}.music-btn small{display:none}.memory-img{height:240px}.timebox{min-width:59px}.timebox span{font-size:.49rem;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="chapters.css">
 </head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
-<div class="progress"><span id="progressBar"></span></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 <header class="topbar">
   <a class="brand" href="#home">♥ Meri Ladli ♥</a>
-  <nav class="nav" aria-label="Main navigation">
-    <a href="#home">HOME</a><a href="#story">OUR STORY</a><a href="#memories">MEMORIES</a><a href="#quiz">QUIZ</a><a href="#letter">LETTER</a><a href="#gift">SURPRISE</a>
-  </nav>
-  <button class="music-btn" onclick="toggleSong()" aria-label="Open romantic song player"><span class="disc">♫</span><span>OUR SONG<br><small style="color:#c9aeb4">Raataan Lambiyan</small></span></button>
+  <details class="chapter-menu" id="chapterMenu">
+    <summary><span><small id="chapterCount">CHAPTER 01 / 08</small><span id="chapterName">Welcome</span></span><i aria-hidden="true">⌄</i></summary>
+    <nav id="chapterLinks" aria-label="Birthday chapters"></nav>
+  </details>
+  <button class="music-btn" id="songToggle" onclick="toggleSong()" aria-expanded="false" aria-controls="songModal" aria-label="Our song: Raataan Lambiyan"><span class="disc">♫</span><span>OUR SONG<br><small style="color:#c9aeb4">Raataan Lambiyan</small></span></button>
 </header>
 
-<section class="hero" id="home">
+<main>
+<section class="hero" id="home" data-chapter="Welcome">
   <div class="hero-bg" id="heroBg"></div><div class="hero-vignette"></div><div class="hero-orbit"></div>
   <div class="hero-core" id="heroCore">
     <div class="hero-panel">
@@ -161,11 +164,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
     </div>
   </div>
   <div class="hero-foot">A LITTLE UNIVERSE · MADE WITH LOVE</div>
-  <div class="scroll-cue">SCROLL TO EXPLORE <i></i></div>
 </section>
 
-<main>
-<section class="section memories-section" id="memories">
+<section class="section memories-section" id="memories" data-chapter="Memories">
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">LITTLE PIECES OF US</div>
@@ -191,7 +192,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
   </div>
 </section>
 
-<section class="section" id="story">
+<section class="section" id="story" data-chapter="Our story">
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">NOT JUST DATES ON A CALENDAR</div>
@@ -203,14 +204,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <article class="story-card reveal" data-tilt><div class="chapter">SOMEWHERE ALONG THE WAY</div><h3>Comfort in the little things</h3><p>Those conversations, silly jokes and quiet moments that mean more than they seem.</p></article>
       <article class="story-card reveal" data-tilt><div class="chapter">TODAY & ALWAYS</div><h3>Still choosing more memories</h3><p>Grateful for this chapter, excited for every page still unwritten.</p></article>
     </div>
-    <p class="story-foot reveal">And the most beautiful pages are still ahead… ✨</p>
+    <p class="story-foot reveal" data-chapter-end>And the most beautiful pages are still ahead… ✨</p>
   </div>
 </section>
 
-<section class="section quiz-section" id="quiz">
+<section class="section quiz-section" id="quiz" data-chapter="Little quiz">
   <div class="container">
     <div class="section-head reveal"><div class="eyebrow">A TINY PAUSE IN OUR STORY</div><h2>A little quiz <span class="script">for you.</span></h2><p class="section-desc">Just a few sweet questions — because a birthday should have a little fun, too.</p></div>
-    <div class="quiz-wrap reveal" data-tilt>
+    <div class="quiz-wrap reveal">
       <div class="eyebrow" id="quizCounter">QUESTION 01 · 03</div>
       <h3 id="quizQuestion">Mere birthday letter ke hisaab se, mere liye sabse zyada kya matter karta hai?</h3>
       <div class="quiz-options" id="quizOptions"></div>
@@ -218,13 +219,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <button class="cta secondary" id="quizNext" style="margin-top:12px" onclick="nextQuiz()" disabled>Next question →</button>
       <div class="quiz-result" id="quizResult" aria-live="polite" hidden>
         <div class="eyebrow">YOUR LITTLE QUIZ RESULT</div><strong id="quizScore">0 / 3</strong><p id="quizResultMessage"></p>
-        <button class="cta secondary" onclick="restartQuiz()">Play again ↻</button>
+        <button class="cta secondary" data-chapter-end onclick="restartQuiz()">Play again ↻</button>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section countdown-panel" id="birthday">
+<section class="section countdown-panel" id="birthday" data-chapter="Countdown">
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">THE DAY WE CELEBRATE YOU</div>
@@ -234,11 +235,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
     <div class="countdown reveal" aria-label="Countdown to the birthday">
       <div class="timebox"><strong id="days">--</strong><span>DAYS</span></div><div class="timebox"><strong id="hours">--</strong><span>HOURS</span></div><div class="timebox"><strong id="minutes">--</strong><span>MINUTES</span></div><div class="timebox"><strong id="seconds">--</strong><span>SECONDS</span></div>
     </div>
-    <p class="countdown-caption" id="countdownCaption">Every second brings us closer to your special day. ❤️</p>
+    <p class="countdown-caption" id="countdownCaption" data-chapter-end>Every second brings us closer to your special day. ❤️</p>
   </div>
 </section>
 
-<section class="section letter-area" id="letter">
+<section class="section letter-area" id="letter" data-chapter="Your letter">
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">A NOTE, SEALED WITH LOVE</div>
@@ -250,7 +251,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
         <span class="envelope-back"></span><span class="envelope-paper"></span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-seal">♥</span><span class="envelope-label">TAP TO OPEN YOUR LETTER</span>
       </button>
     </div>
-    <article class="letter hidden" id="loveLetter">
+    <article class="letter hidden" id="loveLetter" lang="hi" tabindex="-1">
       <h3>मेरी प्यारी Ladli के नाम… ❤️</h3>
       <p>आज तुम्हारा जन्मदिन है, लेकिन सच कहूँ तो यह दिन मेरे लिए भी बहुत खास है।</p>
       <p>तुम्हारी Smile, तुम्हारी बातें और तुम्हारा साथ… ये छोटी-छोटी चीज़ें मेरी दुनिया को खूबसूरत बनाती हैं।</p>
@@ -258,12 +259,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <p>तुम्हारे हर सपने को पूरा होते देखना चाहता हूँ। तुम्हारी हर मुस्कान की वजह बनना चाहता हूँ।</p>
       <p>Happy Birthday Meri Ladli। ❤️</p>
       <p>हमेशा मुस्कुराती रहना।</p>
-      <div class="signoff">— Apka apna Maann ❤️</div>
+      <div class="signoff" data-chapter-end>— Apka apna Maann ❤️</div>
     </article>
   </div>
 </section>
 
-<section class="section gift-area" id="gift">
+<section class="section gift-area" id="gift" data-chapter="Surprise">
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">ONE MORE SURPRISE · JUST FOR YOU</div>
@@ -271,26 +272,26 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <p class="section-desc">A little box, a lot of love. Tap to open it.</p>
     </div>
     <div class="gift-stage reveal">
-      <button class="gift-box" id="giftBox" onclick="openGift()" aria-label="Open your birthday gift">
+      <button class="gift-box" id="giftBox" onclick="openGift()" aria-expanded="false" aria-controls="giftMessage" aria-label="Open your birthday gift">
         <span class="gift-body"></span><span class="gift-lid"></span><span class="gift-bow"></span>
       </button>
     </div>
-    <div class="gift-message hidden" id="giftMessage">
+    <div class="gift-message hidden" id="giftMessage" tabindex="-1">
       <div class="eyebrow">A WISH FOR YOUR WHOLE YEAR</div>
       <h3>Happy Birthday, Meri Ladli! ❤️</h3>
       <p>तुम्हारे हर सपने को पूरा होते देखना चाहता हूँ। तुम्हारी हर मुस्कान की वजह बनना चाहता हूँ। हमेशा मुस्कुराती रहना — क्योंकि तुम्हारी खुशी मेरे लिए बहुत मायने रखती है।</p>
-      <div style="font-size:1.8rem;margin-top:10px">🌹 ✨ ❤️ ✨ 🌹</div>
-      <button class="cta secondary" onclick="replayStory()" style="margin-top:16px">Replay our little story ↻</button>
+      <div data-chapter-end style="font-size:1.8rem;margin-top:10px">🌹 ✨ ❤️ ✨ 🌹</div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:22px">
+<section class="section" id="wishes" data-chapter="Final wish">
   <div class="container section-head reveal">
     <div class="eyebrow">दीपों की जगह आज सितारों की रोशनी · खुशियों की बरसात</div>
     <h2>A million more <span class="script">smiles.</span></h2>
     <p class="section-desc">May your days be as lovely as your smile, and may life always give you reasons to celebrate.</p>
     <div class="gold-line"></div><p class="script" style="font-size:1.3rem">Always, with love ♥</p>
+    <button class="cta secondary" onclick="replayStory()">Replay our little story ↻</button>
   </div>
 </section>
 </main>
@@ -304,12 +305,16 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
   <p class="song-note">Official Sony Music India YouTube video. Sound starts only after you tap play; internet connection is required.</p>
 </aside>
 
+<script src="chapters.js"></script>
 <script>
 const memories=Array.from(document.querySelectorAll('.memory-card'));
 let memoryIndex=0;
+const seenMemories=new Set();
 function renderMemories(){
  memories.forEach((card,i)=>card.classList.toggle('active',i===memoryIndex));
- document.querySelectorAll('.dot').forEach((dot,i)=>dot.classList.toggle('active',i===memoryIndex));
+ document.querySelectorAll('.dot').forEach((dot,i)=>{dot.classList.toggle('active',i===memoryIndex);dot.setAttribute('aria-pressed',String(i===memoryIndex))});
+ seenMemories.add(memoryIndex);
+ if(seenMemories.size===memories.length) journey.complete('memories');
  const pos=document.getElementById('memoryPosition');if(pos)pos.textContent=(memoryIndex+1)+' / '+memories.length;
 }
 const dots=document.getElementById('memoryDots');
@@ -317,9 +322,14 @@ memories.forEach((_,i)=>{const b=document.createElement('button');b.className='d
 function nextMemory(){memoryIndex=(memoryIndex+1)%memories.length;renderMemories()}
 function prevMemory(){memoryIndex=(memoryIndex+memories.length-1)%memories.length;renderMemories()}
 renderMemories();
-let touchStart=0;const carousel=document.getElementById('memoryCarousel');
-carousel.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});
-carousel.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45){dx<0?nextMemory():prevMemory()}},{passive:true});
+let swipe=null;const carousel=document.querySelector('.memory-stage');
+carousel.addEventListener('touchstart',e=>{swipe=e.touches.length===1?e.touches[0]:null},{passive:true});
+carousel.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
+carousel.addEventListener('touchend',e=>{
+ if(!swipe)return;
+ const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;
+ swipe=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?nextMemory():prevMemory()}
+},{passive:true});
 
 const quiz=[
  {q:'Mere birthday letter ke hisaab se, mere liye sabse zyada kya matter karta hai?',a:['Tumhari khushi','Expensive gifts','Big birthday parties','Perfect photos'],correct:0,correctFeedback:'Bilkul sahi! Tumhari khushi mere liye bahut mayne rakhti hai. ❤️',wrongFeedback:'Close! Mere letter mein maine likha tha ki tumhari khushi mere liye bahut mayne rakhti hai. ❤️'},
@@ -362,43 +372,56 @@ function updateCountdown(){
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
+let letterTimer,giftTimer;
+function showMessage(id,chapter,trigger,hideStage=false){
+ const message=document.getElementById(id);
+ const stillHere=journey.current()===chapter && document.activeElement===trigger;
+ message.classList.remove('hidden');
+ if(hideStage)trigger.closest('.letter-stage').hidden=true;
+ if(stillHere){message.focus({preventScroll:true});message.scrollIntoView({block:'start',behavior:reduceMotion?'instant':'smooth'})}
+}
 function openLetter(){
  const btn=document.getElementById('envelopeButton');if(btn.classList.contains('opened'))return;
  btn.classList.add('opened');btn.setAttribute('aria-expanded','true');celebrate(18);
- setTimeout(()=>{document.getElementById('loveLetter').classList.remove('hidden');document.getElementById('loveLetter').scrollIntoView({behavior:'smooth',block:'center'});btn.classList.add('hidden')},680);
+ btn.focus({preventScroll:true});
+ letterTimer=setTimeout(()=>showMessage('loveLetter','letter',btn,true),reduceMotion?0:680);
 }
 function openGift(){
  const box=document.getElementById('giftBox');if(box.classList.contains('open'))return;
- box.classList.add('open');celebrate(48);
- setTimeout(()=>{document.getElementById('giftMessage').classList.remove('hidden');document.getElementById('giftMessage').scrollIntoView({behavior:'smooth',block:'center'})},470);
+ box.classList.add('open');box.setAttribute('aria-expanded','true');box.focus({preventScroll:true});celebrate(48);
+ giftTimer=setTimeout(()=>showMessage('giftMessage','gift',box),reduceMotion?0:470);
 }
 function celebrate(count){
+ if(reduceMotion)return;
  const symbols=['♥','✦','✧','❤','✺'];
  for(let i=0;i<count;i++){
-  const s=document.createElement('span');s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
   s.style.cssText='position:fixed;z-index:120;pointer-events:none;top:-30px;left:'+Math.random()*100+'vw;color:'+(i%2?'#ff9db8':'#edc98b')+';font-size:'+(12+Math.random()*18)+'px;animation:fall '+(2.2+Math.random()*2)+'s linear forwards';
   document.body.appendChild(s);setTimeout(()=>s.remove(),4500);
  }
 }
 const fallStyle=document.createElement('style');fallStyle.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(480deg);opacity:0}}';document.head.appendChild(fallStyle);
-function toggleSong(){document.getElementById('songModal').classList.toggle('hidden')}
+function toggleSong(){
+ const closed=document.getElementById('songModal').classList.toggle('hidden'),toggle=document.getElementById('songToggle');
+ toggle.setAttribute('aria-expanded',String(!closed));document.getElementById('chapterMenu').open=false;
+ (closed?toggle:document.querySelector('#songModal button')).focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('songModal').classList.contains('hidden'))toggleSong()});
 function playSong(){
  const frame=document.getElementById('songFrame');
  frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/gvyUuxdRdR4?autoplay=1&rel=0" title="Raataan Lambiyan official video by Sony Music India" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
  document.getElementById('songLoad').textContent='SONG LOADED ✓';
 }
 function replayStory(){
- window.scrollTo({top:0,behavior:'smooth'});document.getElementById('giftMessage').classList.add('hidden');document.getElementById('giftBox').classList.remove('open');
- document.getElementById('loveLetter').classList.add('hidden');document.getElementById('envelopeButton').classList.remove('hidden','opened');document.getElementById('envelopeButton').setAttribute('aria-expanded','false');
- memoryIndex=0;renderMemories();quizIndex=0;quizScore=0;renderQuiz();
+ clearTimeout(letterTimer);clearTimeout(giftTimer);
+ document.getElementById('giftMessage').classList.add('hidden');document.getElementById('giftBox').classList.remove('open');document.getElementById('giftBox').setAttribute('aria-expanded','false');
+ document.getElementById('loveLetter').classList.add('hidden');document.querySelector('.letter-stage').hidden=false;document.getElementById('envelopeButton').classList.remove('opened');document.getElementById('envelopeButton').setAttribute('aria-expanded','false');
+ seenMemories.clear();memoryIndex=0;renderMemories();restartQuiz();journey.reset();
 }
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-const progressBar=document.getElementById('progressBar');
-function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=(max>0?window.scrollY/max*100:0)+'%'}
-window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
 
 const heroCore=document.getElementById('heroCore'),heroBg=document.getElementById('heroBg');
 if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
