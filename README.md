@@ -5,7 +5,7 @@ A cinematic birthday surprise for Muskaan (Ladli), for **19 December 2026**.
 ## Included experience
 
 - Burgundy, rose and antique-gold cinematic theme
-- A cloth-bound 3D cover, numbered pages and a mobile chapter menu
+- A hinged rose-glass cover with a faceted heart, frosted numbered pages and a mobile chapter menu
 - Four-frame swipeable memories gallery (fictional AI placeholders)
 - Three story chapters and an interactive mini quiz
 - Countdown to midnight IST on 19 December 2026
@@ -24,7 +24,7 @@ The chapter menu revisits unlocked sections. Existing direct links (such as `#qu
 - `index.html` — birthday content, base styles and interactions
 - `chapters.js` — button-driven page turns, progress and direct navigation
 - `chapters.css` — chapter controls and mobile layout
-- `book.css` — bound cover, album prints, paper folds and reduced-motion styling
+- `book.css` — crystal cover, raised photo mounts, paper folds and reduced-motion/transparency styling
 - `soundtrack.js` — cover autoplay, first-tap handoff and replay
 - `assets/birthday-wish.mp3` — the complete birthday recording, including the opening greeting
 - `assets/hero-cinematic.webp` — hero background
