@@ -307,7 +307,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 
 <footer class="footer" hidden>A LITTLE SURPRISE · MADE WITH <strong>♥</strong> · FOREVER YOURS, MERI LADLI</footer>
 
-<audio id="birthdayMusic" src="assets/birthday-wish.mp3" data-intro-end="9.6" preload="auto" autoplay hidden></audio>
+<audio id="birthdayMusic" src="assets/birthday-wish.mp3" data-song="assets/Meri_Laadli.mp3" preload="auto" autoplay hidden></audio>
 
 <script src="soundtrack.js"></script>
 <script src="chapters.js"></script>
@@ -363,7 +363,12 @@ function nextQuiz(){
  document.getElementById('quizScore').textContent=quizScore+' / '+quiz.length;
  document.getElementById('quizResultMessage').textContent=quizScore===3?'Perfect score! You remembered every little wish. Tumhari smile hamesha bani rahe. ❤️':quizScore===2?'So close! You know my wishes well — and there is always more love in the letter. 💗':quizScore===1?'A sweet start! Read my little letter once more; every line has a wish for you. ❤️':'No worries, Ladli. This was just a little game — the real message is waiting in my letter. ❤️';
 }
-function restartQuiz(){quizIndex=0;quizScore=0;renderQuiz()}
+function restartQuiz(){
+ quizIndex=0;quizScore=0;
+ document.getElementById('quizScore').textContent='0 / '+quiz.length;
+ document.getElementById('quizResultMessage').textContent='';
+ renderQuiz();
+}
 renderQuiz();
 
 function updateCountdown(){
@@ -397,7 +402,7 @@ function celebrate(count){
  if(reduceMotion)return;
  const symbols=['♥','✦','✧','❤','✺'];
  for(let i=0;i<count;i++){
-  const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  const s=document.createElement('span');s.className='celebration-particle';s.setAttribute('aria-hidden','true');s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
   s.style.cssText='position:fixed;z-index:120;pointer-events:none;top:-30px;left:'+Math.random()*100+'vw;color:'+(i%2?'#ff9db8':'#edc98b')+';font-size:'+(12+Math.random()*18)+'px;animation:fall '+(2.2+Math.random()*2)+'s linear forwards';
   document.body.appendChild(s);setTimeout(()=>s.remove(),4500);
  }
@@ -406,9 +411,13 @@ const fallStyle=document.createElement('style');fallStyle.textContent='@keyframe
 function replayStory(){
  birthdaySoundtrack.restart();
  clearTimeout(letterTimer);clearTimeout(giftTimer);
+ document.querySelectorAll('.celebration-particle').forEach(particle=>particle.remove());
  document.getElementById('giftMessage').classList.add('hidden');document.getElementById('giftBox').classList.remove('open');document.getElementById('giftBox').setAttribute('aria-expanded','false');
  document.getElementById('loveLetter').classList.add('hidden');document.querySelector('.letter-stage').hidden=false;document.getElementById('envelopeButton').classList.remove('opened');document.getElementById('envelopeButton').setAttribute('aria-expanded','false');
- memoryIndex=0;renderMemories();restartQuiz();journey.reset();
+ swipe=null;memoryIndex=0;renderMemories();restartQuiz();journey.reset();
+ document.querySelectorAll('.reveal.visible').forEach(el=>{el.classList.remove('visible');revealObserver.observe(el)});
+ document.querySelectorAll('[data-tilt]').forEach(card=>card.style.removeProperty('transform'));
+ heroCore.style.removeProperty('--look-x');heroCore.style.removeProperty('--look-y');heroBg.style.removeProperty('transform');
 }
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;

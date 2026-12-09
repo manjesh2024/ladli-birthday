@@ -26,7 +26,8 @@ The chapter menu revisits unlocked sections. Existing direct links (such as `#qu
 - `chapters.css` — chapter controls and mobile layout
 - `book.css` — crystal cover, raised photo mounts, paper folds and reduced-motion/transparency styling
 - `soundtrack.js` — cover autoplay, first-tap handoff and replay
-- `assets/birthday-wish.mp3` — the complete birthday recording, including the opening greeting
+- `assets/birthday-wish.mp3` — the short sung cover greeting
+- `assets/Meri_Laadli.mp3` — the dedication played after opening the book
 - `assets/hero-cinematic.webp` — hero background
 - `assets/memories.webp` — 2×2 gallery image sprite
 - `.nojekyll` — serves static files without Jekyll processing
@@ -37,7 +38,7 @@ The gallery images are fictional AI-generated placeholders, not actual photos of
 
 ## Music
 
-The 55-second original recording begins with a 9.6-second synthesized vocal greeting: “Happy happy birthday, happy birthday, happy happy birthday to you.” On arrival the cover tries to play that greeting once. The first tap on **Mere liye kholo** (or the first control used on a direct chapter link) continues the same recording without restarting it. Browsers that require a gesture for audible playback start from the first word on that tap. No extra tap, third-party player, or on-page play/pause controls are involved. The music plays through chapter changes and finishes once; replaying the book brings back the greeting.
+On arrival the cover tries to sing “Happy happy birthday, happy birthday, happy happy birthday to you” once. Some mobile browsers block sound before a gesture. Either way, tapping **Mere liye kholo** immediately switches to **Meri Laadli** (2:49) from the beginning. On a direct chapter link, the first chapter button starts it. The song plays across page turns and ends once; there is no visible player. **Replay our little story** stops the dedication, brings back the cover greeting, and resets the gallery, quiz, envelope, gift, and reading progress. Opening the book again starts the dedication from zero.
 
 ## Deployment
 

@@ -9,8 +9,20 @@ PAGES = ["home", "memories", "story", "quiz", "birthday", "letter", "gift", "wis
 def check(page, engine):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
+    page.add_init_script("""document.addEventListener('loadedmetadata', e => {
+        if (e.target.id === 'birthdayMusic')
+            (window.trackLoads ||= []).push([e.target.currentSrc.split('/').pop(), e.target.currentTime]);
+    }, true)""")
     page.goto(URL)
     loc = page.locator
+    player = loc("#birthdayMusic")
+
+    def wait_for_track(name, playing=True):
+        page.wait_for_function("""([file, playing]) => {
+            const a = document.querySelector('#birthdayMusic');
+            return a.currentSrc.endsWith('/' + file) && a.readyState >= 2 &&
+                (!playing || (!a.paused && a.currentTime > 0));
+        }""", arg=[name, playing])
 
     def only(name):
         expect(loc("[data-chapter]:visible")).to_have_count(1)
@@ -28,7 +40,14 @@ def check(page, engine):
         assert page.url.split("#")[-1] == name or (name == "home" and "#" not in page.url)
 
     scroll_without_turning("home")
+    wait_for_track("birthday-wish.mp3", playing=False)
+    loc("#chapterMenu summary").click()
+    loc("#chapterMenu summary").click()
+    assert player.evaluate("a => a.duration > 9 && a.duration < 10 && !a.controls")
     page.get_by_role("button", name="Mere liye kholo").click()
+    wait_for_track("Meri_Laadli.mp3")
+    assert player.evaluate("a => a.duration > 168 && a.duration < 170")
+    player.evaluate("a => { a.currentTime = 31; }")
     for idx, name in enumerate(PAGES[1:], 1):
         only(name)
         if name == "memories":
@@ -59,15 +78,56 @@ def check(page, engine):
     scroll_without_turning("memories")
     page.go_back()
     only("wishes")
+    assert player.evaluate("a => !a.paused && a.currentTime >= 31")
     loc("#replayBook").click()
     only("home")
+    wait_for_track("birthday-wish.mp3")
     expect(loc("#chapterLinks a[href]")).to_have_count(1)
+    expect(loc("#memoryPosition")).to_have_text("1 / 4")
+    expect(loc("#quizCounter")).to_have_text("QUESTION 01 · 03")
+    expect(loc("#quizScore")).to_have_text("0 / 3")
+    expect(loc("#quizNext")).to_be_disabled()
+    expect(loc("#quizResultMessage")).to_be_empty()
+    for trigger in ["#giftBox", "#envelopeButton"]:
+        expect(loc(trigger)).to_have_attribute("aria-expanded", "false")
+    for message in ["#giftMessage", "#loveLetter"]:
+        assert loc(message).evaluate("el => el.classList.contains('hidden')")
+    expect(loc(".celebration-particle")).to_have_count(0)
+    page.get_by_role("button", name="Mere liye kholo").click()
+    only("memories")
+    wait_for_track("Meri_Laadli.mp3")
+    assert page.evaluate("window.trackLoads") == [
+        ["birthday-wish.mp3", 0], ["Meri_Laadli.mp3", 0],
+        ["birthday-wish.mp3", 0], ["Meri_Laadli.mp3", 0]]
     page.goto(URL + "#letter")
     page.reload()
     only("letter")
     assert abs(loc("#letter").bounding_box()["y"] - loc(".topbar").bounding_box()["height"]) < 2
     scroll_without_turning("letter")
+    loc("#envelopeButton").click()
+    wait_for_track("Meri_Laadli.mp3")
     assert not errors, errors
+
+
+def check_autoplay_policy(engine, allowed):
+    policy = "no-user-gesture-required" if allowed else "user-gesture-required"
+    with engine.launch(args=[f"--autoplay-policy={policy}"]) as browser:
+        page = browser.new_page()
+        page.goto(URL)
+        player = page.locator("#birthdayMusic")
+        page.wait_for_function("document.querySelector('audio').readyState >= 2")
+        if allowed:
+            page.wait_for_function("document.querySelector('audio').currentTime > 0")
+            player.evaluate("a => { a.currentTime = a.duration - 0.1 }")
+            page.wait_for_function("document.querySelector('audio').ended")
+        else:
+            assert player.evaluate("a => a.paused && a.currentTime === 0")
+        page.get_by_role("button", name="Mere liye kholo").press("Enter")
+        page.wait_for_function("""() => {
+            const a = document.querySelector('audio');
+            return a.currentSrc.endsWith('/Meri_Laadli.mp3') && !a.paused && a.currentTime > 0;
+        }""")
+        print(f"PASS cover autoplay {policy}", flush=True)
 
 
 if __name__ == "__main__":
@@ -79,3 +139,5 @@ if __name__ == "__main__":
                                         is_mobile=width < 900, has_touch=width < 900)
                 check(page, engine.name)
                 print(f"PASS {engine.name} {width}x{height}", flush=True)
+        for allowed in (False, True):
+            check_autoplay_policy(p.chromium, allowed)
