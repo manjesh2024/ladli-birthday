@@ -57,10 +57,10 @@ test('blocked greeting: first cover press starts the dedication, other taps do n
   assert.deepEqual(calls, [0, 0]);
 });
 
-test('audible opening: cover menu leaves the greeting alone; opening starts the separate MP3 from zero', () => {
+test('audible opening: home link leaves the greeting alone; opening starts the separate MP3 from zero', () => {
   const { audio, click, calls } = visit();
   audio.currentTime = 3.125;
-  click('menu');
+  click('brand');
   assert.equal(audio.src, greeting);
   click();
   assert.equal(audio.src, song);

@@ -35,7 +35,7 @@ const birthdaySoundtrack = (() => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const control = event.target.closest('button:not(:disabled), a[href], summary');
     if (!control || control.id === 'replayBook') return;
-    // Opening the chapter menu on the cover is not opening the book.
+    // Tapping the home link on the cover is not opening the book.
     // A direct chapter link still gets music on its first in-page button.
     if (inBook || control.matches('.hero-cta') || (cover.hidden && control.closest('[data-chapter]'))) startSong();
   }, true);

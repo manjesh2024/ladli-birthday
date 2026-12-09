@@ -1,10 +1,8 @@
 // Only the selected page is in the layout. Scroll is for reading that page.
 const journey = (() => {
   const chapters = [...document.querySelectorAll('main > [data-chapter]')];
-  const menu = document.getElementById('chapterMenu');
-  const links = document.getElementById('chapterLinks');
   const footer = document.querySelector('.footer');
-  // Hash navigation positions its own chapters after unlocking them.
+  // Hash navigation positions the selected chapter after revealing it.
   // WebKit's later scroll restoration can otherwise put #letter back at the cover.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const hints = {
@@ -15,24 +13,12 @@ const journey = (() => {
     letter: 'Open the envelope and read at your own pace.',
     gift: 'Unwrap your surprise, or go straight to your wish.'
   };
-  const pad = n => String(n).padStart(2, '0');
-  let furthest = 0, active = 0;
+  let active = 0;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const bar = document.querySelector('.topbar');
   let turn = null;
-  const entries = chapters.map((chapter, i) => {
-    const link = document.createElement('a');
-    const number = document.createElement('small');
-    number.textContent = pad(i + 1);
-    link.append(number, chapter.dataset.chapter);
-    links.append(link);
+  chapters.forEach((chapter, i) => {
     chapter.querySelector('h1,h2').tabIndex = -1;
-    if (i > 0) {
-      const folio = document.createElement('span');
-      folio.className = 'folio-label';
-      folio.textContent = `PANNA ${pad(i + 1)} / ${pad(chapters.length)}`;
-      chapter.querySelector('.section-head').prepend(folio);
-    }
     if (hints[chapter.id]) {
       const turn = document.createElement('div');
       turn.className = 'page-turn';
@@ -48,29 +34,14 @@ const journey = (() => {
       turn.append(hint, onward);
       chapter.querySelector('.container').append(turn);
     }
-    return link;
   });
 
   function showPage(i, departing) {
     active = i;
-    furthest = Math.max(furthest, i);
     chapters.forEach((chapter, j) => {
       chapter.hidden = j !== i && chapter !== departing;
-      const link = entries[j];
-      if (j === i) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
-      if (j > furthest) {
-        link.removeAttribute('href');
-        link.setAttribute('aria-disabled', 'true');
-      } else {
-        link.href = '#' + chapter.id;
-        link.removeAttribute('aria-disabled');
-      }
     });
     footer.hidden = i !== chapters.length - 1;
-    document.getElementById('chapterCount').textContent = `PANNA ${pad(i + 1)} / ${pad(chapters.length)}`;
-    document.getElementById('chapterName').textContent = chapters[i].dataset.chapter;
-    document.getElementById('progressBar').style.width = `${100 * (i + 1) / chapters.length}%`;
   }
 
   function clearTurn() {
@@ -91,7 +62,6 @@ const journey = (() => {
 
   function go(i, focus = true, animate = false) {
     clearTurn();
-    menu.open = false;
     const from = chapters[active];
     const chapter = chapters[i];
     const sheet = from.querySelector('.hero-panel, :scope > .container');
@@ -148,7 +118,6 @@ const journey = (() => {
     go(i < 0 ? 0 : i, Boolean(location.hash), Boolean(event));
   }
   document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) menu.open = false;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const control = event.target.closest('button[data-page], a[href^="#"]');
     if (!control) return;
@@ -159,17 +128,6 @@ const journey = (() => {
     if (control.closest('.departing') || (i === active && turn)) return;
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     go(i, true, true);
-  });
-  menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    }
-  });
-  menu.addEventListener('focusout', event => {
-    // WebKit can blur the summary without focusing the tapped link until click.
-    // An actual click outside is already handled by the document listener.
-    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
   });
   window.addEventListener('hashchange', fromAddress);
   window.addEventListener('pagehide', clearTurn);
@@ -185,7 +143,6 @@ const journey = (() => {
   return {
     current: () => chapters[active].id,
     reset() {
-      furthest = 0;
       history.replaceState(null, '', '#home');
       go(0);
     }

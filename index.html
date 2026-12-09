@@ -17,7 +17,6 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:#fff6f1;font-family:Georgia,"Noto Serif Devanagari","Times New Roman",serif}
 body:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,#7e29465c,transparent 55%),radial-gradient(ellipse at 0 70%,#3b12304d,transparent 40%),linear-gradient(180deg,#100811,#09060d 72%)}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:5px}
-.progress{position:fixed;inset:0 0 auto;height:2px;z-index:120;background:#ffffff0b}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold2));box-shadow:0 0 12px var(--gold)}
 .topbar{height:72px;position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,68px);border-bottom:1px solid #efc88a20;background:#0c0710b8;backdrop-filter:blur(22px);transition:background .3s}
 .brand{font-size:1.25rem;color:var(--gold2);font-style:italic;white-space:nowrap;text-shadow:0 0 22px #e7b5783b}.brand b{color:var(--rose);font-style:normal}
 .nav{display:flex;gap:clamp(12px,2.4vw,32px);align-items:center;font: .72rem Arial,sans-serif;letter-spacing:.08em;color:#f1dfe4}.nav a{opacity:.8;transition:color .25s,opacity .25s}.nav a:hover{color:var(--gold2);opacity:1}
@@ -128,19 +127,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 @media(max-width:400px){.brand{font-size:1.05rem}.memory-img{height:240px}.timebox{min-width:59px}.timebox span{font-size:.49rem;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="chapters.css">
-<link rel="stylesheet" href="book.css?v=portrait-cover">
+<link rel="stylesheet" href="chapters.css?v=clean-header">
+<link rel="stylesheet" href="book.css?v=clean-header">
 </head>
 <body>
 <div class="romantic-sky" aria-hidden="true"></div>
 <div class="romantic-veil" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 <header class="topbar">
   <a class="brand" href="#home">♥ Meri Ladli ♥</a>
-  <details class="chapter-menu" id="chapterMenu">
-    <summary><span><small id="chapterCount">PANNA 01 / 08</small><span id="chapterName">Welcome</span></span><i aria-hidden="true">⌄</i></summary>
-    <nav id="chapterLinks" aria-label="Birthday chapters"></nav>
-  </details>
 </header>
 
 <main>
@@ -346,7 +340,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 <audio id="birthdayMusic" src="assets/birthday-wish.mp3" data-song="assets/Meri_Laadli.mp3" preload="auto" autoplay hidden></audio>
 
 <script src="soundtrack.js"></script>
-<script src="chapters.js"></script>
+<script src="chapters.js?v=clean-header"></script>
 <script>
 const memories=Array.from(document.querySelectorAll('.memory-card'));
 let memoryIndex=0;

@@ -7,7 +7,7 @@ Share the [birthday QR card](invitation/Muskaan-Birthday-QR.png) to open the [li
 ## Included experience
 
 - Burgundy, rose and antique-gold cinematic theme
-- A single centered rose-glass book with Muskaan’s portrait mounted on its hinged cover, frosted numbered pages and a mobile chapter menu
+- A single centered rose-glass book with Muskaan’s portrait mounted on its hinged cover and frosted pages without page counters
 - Ten personal birthday portraits, each with a handwritten-style dedication for Muskaan
 - Three story chapters and an interactive mini quiz
 - Countdown to midnight IST on 19 December 2026
@@ -21,12 +21,12 @@ The public link starts at the book cover. Tap **Mere liye kholo** to open the al
 
 The whole cover or printed page turns around its binding, starting at the reader’s current scroll position. A backward turn uses the opposite edge. The outgoing page is decorative and inert during the turn; only the new chapter responds after it settles. Hearts and pearl bubbles float over the pages without intercepting taps. With reduced motion the motifs stay visible and the chapter switches instantly.
 
-The chapter menu revisits unlocked sections. Existing direct links (such as `#quiz` or `#letter`) still open at the requested chapter. Replay on the final wish starts over with a closed envelope, unopened gift and fresh quiz.
+Browser Back revisits the previous chapter. Direct links (such as `#quiz` or `#letter`) open at the requested chapter. Replay on the final wish starts over with a closed envelope, unopened gift and fresh quiz.
 
 ## Files
 
 - `index.html` — birthday content, base styles and interactions
-- `chapters.js` — button-driven page turns, progress and direct navigation
+- `chapters.js` — button-driven page turns and direct navigation
 - `chapters.css` — chapter controls and mobile layout
 - `book.css` — crystal cover, raised photo mounts, paper folds and reduced-motion/transparency styling
 - `soundtrack.js` — cover autoplay, first-tap handoff and replay

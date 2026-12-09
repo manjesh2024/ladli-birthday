@@ -1,5 +1,6 @@
 """Playwright smoke test. Run with the preview URL as the optional first argument."""
 import sys
+import re
 from playwright.sync_api import sync_playwright, expect
 
 URL = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8174/").split("#")[0]
@@ -27,7 +28,8 @@ def check(page, engine):
     def only(name):
         expect(loc("[data-chapter]:visible")).to_have_count(1)
         expect(loc(f"#{name}")).to_be_visible()
-        expect(loc("#chapterLinks [aria-current]")).to_have_attribute("href", "#" + name)
+        expect(loc("#chapterMenu, #progressBar, .folio-label")).to_have_count(0)
+        expect(loc("body")).not_to_contain_text(re.compile(r"\bPANNA\s*\d+\s*/\s*\d+", re.I))
 
     def scroll_without_turning(name):
         for key in ("End", "Home", "PageDown", "PageUp"):
@@ -52,8 +54,6 @@ def check(page, engine):
     }""")
     scroll_without_turning("home")
     wait_for_track("birthday-wish.mp3", playing=False)
-    loc("#chapterMenu summary").click()
-    loc("#chapterMenu summary").click()
     assert player.evaluate("a => a.duration > 9 && a.duration < 10 && !a.controls")
     page.get_by_role("button", name="Mere liye kholo").click()
     wait_for_track("Meri_Laadli.mp3")
@@ -107,9 +107,8 @@ def check(page, engine):
             loc(f"#{name} [data-page]").press("Space")
             page.wait_for_function("id => location.hash === '#' + id", arg=PAGES[idx + 1])
 
-    # Previously read pages stay hidden until explicitly revisited.
-    loc("#chapterMenu summary").click()
-    loc('#chapterLinks [href="#memories"]').click()
+    # Direct chapter links and browser history still work without a chapter menu.
+    page.evaluate("location.hash = 'memories'")
     only("memories")
     expect(loc("#memoryPosition")).to_have_text("10 / 10")
     scroll_without_turning("memories")
@@ -119,7 +118,6 @@ def check(page, engine):
     loc("#replayBook").click()
     only("home")
     wait_for_track("birthday-wish.mp3")
-    expect(loc("#chapterLinks a[href]")).to_have_count(1)
     expect(loc("#memoryPosition")).to_have_text("1 / 10")
     expect(loc("#quizCounter")).to_have_text("QUESTION 01 · 03")
     expect(loc("#quizScore")).to_have_text("0 / 3")
