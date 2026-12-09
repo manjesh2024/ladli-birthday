@@ -2,7 +2,7 @@
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8174/"
+URL = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8174/").split("#")[0]
 PAGES = ["home", "memories", "story", "quiz", "birthday", "letter", "gift", "wishes"]
 
 
@@ -94,7 +94,7 @@ def check(page, engine):
         scroll_without_turning(name)
         if name != "wishes":
             loc(f"#{name} [data-page]").press("Space")
-            page.wait_for_url("**/#" + PAGES[idx + 1])
+            page.wait_for_function("id => location.hash === '#' + id", arg=PAGES[idx + 1])
 
     # Previously read pages stay hidden until explicitly revisited.
     loc("#chapterMenu summary").click()

@@ -95,15 +95,3 @@ html { scroll-padding-top: calc(var(--bar) + var(--safe-top)); }
   .hero-core { transform-style: flat; will-change: auto; }
   .hero-panel, .hero-panel h1, .hero-panel p, .hero-cta, .hero-cta:hover { transform: none; }
 }
-
-.cover-lining { display: none; }
-.hero-core[data-opening] > .cover-lining {
-  position: absolute; inset: 3px; display: grid; align-content: center; gap: .75rem;
-  border: 5px double #b69060; border-radius: 4px 12px 12px 4px;
-  background: linear-gradient(90deg, #c49c71, #f8e9c9 12%, #eddbb6);
-  color: #61263d; text-align: center;
-}
-.cover-lining span { font-style: italic; }
-.cover-lining strong { font: italic 2.4rem Georgia, serif; }
-.cover-lining small { letter-spacing: .22em; }
-.hero-core[data-opening] > .hero-panel { transform-origin: left center; backface-visibility: hidden; }

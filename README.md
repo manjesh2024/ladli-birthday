@@ -17,6 +17,8 @@ A cinematic birthday surprise for Muskaan (Ladli), for **19 December 2026**.
 
 The public link starts at the book cover. Tap **Mere liye kholo** to open the album, then **Agla panna** to turn each page. Only the current chapter is visible. Scrolling reads that page, and swiping the album changes only the photo. Completing the quiz, opening the letter or gift, and reaching the bottom never turns a page. The countdown never date-locks the letter.
 
+The whole cover or printed page turns around its binding, starting at the reader’s current scroll position. A backward turn uses the opposite edge. The outgoing page is decorative and inert during the turn; only the new chapter responds after it settles. Hearts and pearl bubbles float over the pages without intercepting taps. With reduced motion the motifs stay visible and the chapter switches instantly.
+
 The chapter menu revisits unlocked sections. Existing direct links (such as `#quiz` or `#letter`) still open at the requested chapter. Replay on the final wish starts over with a closed envelope, unopened gift and fresh quiz.
 
 ## Files

@@ -4,7 +4,8 @@
       <stop stop-color="#fff5ef" stop-opacity=".17"/><stop offset=".58" stop-color="#e2bbfd" stop-opacity=".04"/><stop offset=".88" stop-color="#f8b8da" stop-opacity=".24"/><stop offset="1" stop-color="#fff2ef" stop-opacity=".47"/>
     </radialGradient>
     <g id="pearl">
-      <circle r="7" fill="url(#glass)" stroke="#ffe0ec" stroke-opacity=".51" stroke-width=".8"/>
+      <circle r="7" fill="url(#glass)" stroke="#bd7693" stroke-opacity=".77" stroke-width="1"/>
+      <path d="M-6 2a6.3 6.3 0 0 1 9-7.5" fill="none" stroke="#ffe0ec" stroke-opacity=".83" stroke-width=".85"/>
       <path d="M-4.1-2.4q.6-2 2.7-2.4" fill="none" stroke="#fff9ef" stroke-opacity=".86" stroke-width="1.25" stroke-linecap="round"/>
     </g>
   </defs>

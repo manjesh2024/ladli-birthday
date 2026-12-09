@@ -21,33 +21,42 @@
 }
 
 /* One backdrop behind the whole book, independent of scrolling and page turns. */
-.romantic-sky {
+.romantic-sky, .romantic-veil {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   contain: strict;
   pointer-events: none;
+}
+.romantic-sky {
   background:
     radial-gradient(ellipse at 7% 24%, #a34a70 0%, transparent 42%),
     radial-gradient(ellipse at 91% 76%, #654781 0%, transparent 44%),
     radial-gradient(ellipse at 60% 0%, #72334e 0%, transparent 50%),
     linear-gradient(132deg, #361429, #211328 62%, #33152d);
 }
-.romantic-sky::before,
-.romantic-sky::after {
+/* The gradient stays behind the book. Only the translucent motifs float
+   over the paper and its turning edge, below the navigation and confetti. */
+.romantic-veil {
+  z-index: 8;
+  opacity: .8;
+  mask-image: linear-gradient(90deg, #000, #000b 27%, #0009 54%, #000c 76%, #000);
+}
+.romantic-veil::before,
+.romantic-veil::after {
   content: "";
   position: absolute;
   inset: 0 -5px calc(0px - var(--tile));
   background-size: calc(2 * var(--tile)) var(--tile);
   animation: float-keepsakes var(--rise) linear infinite;
 }
-.romantic-sky::before {
+.romantic-veil::before {
   --tile: 320px;
   --rise: 48s;
   background-image: url("assets/rose-hearts.svg");
 }
-.romantic-sky::after {
+.romantic-veil::after {
   --tile: 216px;
   --rise: 24s;
   background-image: url("assets/pearl-bubbles.svg");
@@ -58,11 +67,12 @@
   to { transform: translate3d(0, calc(0px - var(--tile)), 0); }
 }
 @media (max-width: 560px) {
-  .romantic-sky::before { --tile: 258px; }
-  .romantic-sky::after { --tile: 176px; }
+  .romantic-veil::before { --tile: 258px; }
+  .romantic-veil::after { --tile: 176px; }
 }
 main, .footer { position: relative; z-index: 1; }
 .hero, .section[data-chapter], #wishes { background: transparent; }
+button, a, summary { -webkit-tap-highlight-color: rgba(195, 106, 142, .25); }
 
 .hero {
   display: grid;
@@ -344,6 +354,14 @@ main, .footer { position: relative; z-index: 1; }
 .section :is(button, a, [tabindex]):focus-visible {
   outline: 2px solid #6f2241;
   outline-offset: 3px;
+}
+/* The next title is a reading landmark, not a full-width button. */
+.section h2[tabindex="-1"]:focus-visible, .hero h1[tabindex="-1"]:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
 }
 
 /* Portraits are already composed at 4:5; the mount never crops a face or
@@ -634,29 +652,41 @@ main, .footer { position: relative; z-index: 1; }
   100% { opacity: 1; transform: perspective(750px) rotateX(0); }
 }
 
-/* A small, absolute leaf turns over its own binding. The destination itself
-   never transforms, acquires a scroll container, or waits to receive focus. */
-.turn-leaf {
+/* One live reading page. Its predecessor is pinned out of flow, inert,
+   for the duration of a turn; its real text and pictures travel together. */
+main > [data-chapter].departing {
+  position: fixed;
+  z-index: 3;
+  top: var(--turn-top); left: var(--turn-left);
+  width: var(--turn-width); height: var(--turn-height);
+  margin: 0;
+  overflow: clip;
+}
+.departing, .arriving { pointer-events: none; }
+.departing .hero-panel, .departing > .container {
+  transform-origin: var(--hinge-point);
+  backface-visibility: visible;
+}
+.departing > .container { background-color: #faeae4; }
+.departing .hero-panel { background-color: #5a243f; }
+.departing .hero-core::before, .departing .hero-core::after { visibility: hidden; }
+.binding-shadow, .paper-reverse {
   position: absolute;
-  z-index: 4;
-  left: max(12px, calc((100% - 58rem) / 2));
-  top: clamp(23px, 5vw, 66px);
-  width: clamp(88px, 40%, 225px);
-  height: clamp(88px, 19svh, 150px);
-  border: 1px solid #cab092;
-  border-radius: 1px 5px 5px 1px;
-  background: linear-gradient(112deg, #c59bacd9, #fff4f0ed 18%, #ffe1ecb0 60%, #c9aacbd9);
-  box-shadow: 2px 5px 9px #462f3540;
-  transform-origin: left center;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
   pointer-events: none;
-  user-select: none;
-  animation: book-leaf-turn 520ms cubic-bezier(.27,.58,.36,.91) both;
 }
-@keyframes book-leaf-turn {
-  0% { opacity: .94; transform: perspective(600px) rotateY(-7deg); }
-  50% { opacity: .86; }
-  100% { opacity: 0; transform: perspective(600px) rotateY(-96deg); }
+.binding-shadow {
+  background: linear-gradient(var(--light-angle), #532b4670, #714e572c 15%, transparent 46%, #fff8df73 88%, #8047604a);
 }
+.paper-reverse {
+  z-index: 6;
+  background: linear-gradient(100deg, #ae8c94, #f8eadd 14%, #f5e1d8 70%, #ceafb5);
+  box-shadow: inset 0 0 0 1px #b18f8b, inset 0 0 0 8px #f4e3d5, inset 0 0 0 9px #cbaea2;
+}
+/* Don't stack a delayed heading reveal on top of the paper turning. */
+.section-head.reveal { opacity: 1; transform: none; transition: none; }
 
 @media (min-width: 56rem) {
   .hero {
@@ -719,6 +749,7 @@ main, .footer { position: relative; z-index: 1; }
   .cover-date::after { width: 92px; }
 }
 @media (hover: hover) and (pointer: fine) {
+  html { scrollbar-gutter: stable; }
   .hero .hero-cta:hover { background: #ffebbf; }
   .section .cta:hover:not(:disabled),
   .section .circle-btn:hover { background: #512033; transform: none; }
@@ -731,9 +762,8 @@ main, .footer { position: relative; z-index: 1; }
   .gift-box:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .romantic-sky::before, .romantic-sky::after { animation: none; }
+  .romantic-veil::before, .romantic-veil::after { animation: none; }
   .hero-core { transform: none; }
-  .turn-leaf { display: none; }
   .gift-message:not(.hidden):not([hidden]),
   .memory-card { animation: none; }
 }
@@ -743,6 +773,7 @@ main, .footer { position: relative; z-index: 1; }
 }
 @media (forced-colors: active) {
   .romantic-sky { display: none; }
+  .romantic-veil { opacity: .42; }
   .hero h1 span { background: none; color: CanvasText; }
   .dot::after { border: 1px solid ButtonText; }
   .dot.active::after { background: Highlight; }
