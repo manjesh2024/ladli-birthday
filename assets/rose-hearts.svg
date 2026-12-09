@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <defs>
+    <linearGradient id="rose" x2=".8" y2="1">
+      <stop stop-color="#ffe2e5"/><stop offset=".48" stop-color="#ff9dbc"/><stop offset="1" stop-color="#c65989"/>
+    </linearGradient>
+    <path id="heart" d="M0 9C-2 6-11 1-11-5c0-6 7-9 11-2 4-7 11-4 11 2C11 1 2 7 0 9Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <g transform="translate(16 73) rotate(-17)" opacity=".68">
+      <use href="#heart" fill="url(#rose)"/>
+      <path d="M-8-4q0-4 4-4" fill="none" stroke="#fff4e9" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    <use href="#heart" transform="translate(139 31) scale(.43) rotate(15)" fill="#f3a5cc" opacity=".39"/>
+    <use href="#heart" transform="translate(248 122) rotate(16) scale(.88)" fill="#ffb5cc" fill-opacity=".09" stroke="#ffd1df" stroke-width="1.5" opacity=".58"/>
+    <use href="#heart" transform="translate(78 215) rotate(-8) scale(.63)" fill="#ffc2ce" opacity=".49"/>
+    <use href="#heart" transform="translate(190 270) rotate(-22) scale(1.05)" fill="url(#rose)" opacity=".57"/>
+    <use href="#heart" transform="translate(309 238) scale(.44) rotate(12)" fill="#ffe5df" opacity=".54"/>
+    <use href="#heart" transform="translate(368 174) rotate(17) scale(.64)" fill="url(#rose)" opacity=".53"/>
+    <use href="#heart" transform="translate(399 211) rotate(2) scale(.34)" fill="#ffccd7" opacity=".38"/>
+    <use href="#heart" transform="translate(465 63) rotate(-23) scale(.97)" fill="url(#rose)" opacity=".64"/>
+    <use href="#heart" transform="translate(533 248) rotate(-12) scale(.75)" fill="none" stroke="#ffd1df" stroke-width="1.5" opacity=".52"/>
+    <use href="#heart" transform="translate(610 120) rotate(15) scale(.43)" fill="#f3a5cc" opacity=".48"/>
+  </g>
+</svg>

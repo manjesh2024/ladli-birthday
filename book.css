@@ -20,15 +20,49 @@
   --book-stock: linear-gradient(104deg, #fff9ec, #fcf4e3 68%, #f6e8d1);
 }
 
-.hero,
-.section[data-chapter],
-#wishes {
+/* One backdrop behind the whole book, independent of scrolling and page turns. */
+.romantic-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 7% 24%, #a34a70 0%, transparent 42%),
     radial-gradient(ellipse at 91% 76%, #654781 0%, transparent 44%),
     radial-gradient(ellipse at 60% 0%, #72334e 0%, transparent 50%),
     linear-gradient(132deg, #361429, #211328 62%, #33152d);
 }
+.romantic-sky::before,
+.romantic-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0 -5px calc(0px - var(--tile));
+  background-size: calc(2 * var(--tile)) var(--tile);
+  animation: float-keepsakes var(--rise) linear infinite;
+}
+.romantic-sky::before {
+  --tile: 320px;
+  --rise: 48s;
+  background-image: url("assets/rose-hearts.svg");
+}
+.romantic-sky::after {
+  --tile: 216px;
+  --rise: 24s;
+  background-image: url("assets/pearl-bubbles.svg");
+}
+@keyframes float-keepsakes {
+  from { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4px, calc(var(--tile) / -2), 0); }
+  to { transform: translate3d(0, calc(0px - var(--tile)), 0); }
+}
+@media (max-width: 560px) {
+  .romantic-sky::before { --tile: 258px; }
+  .romantic-sky::after { --tile: 176px; }
+}
+main, .footer { position: relative; z-index: 1; }
+.hero, .section[data-chapter], #wishes { background: transparent; }
 
 .hero {
   display: grid;
@@ -697,6 +731,7 @@
   .gift-box:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .romantic-sky::before, .romantic-sky::after { animation: none; }
   .hero-core { transform: none; }
   .turn-leaf { display: none; }
   .gift-message:not(.hidden):not([hidden]),
@@ -707,6 +742,7 @@
   .section > .container, .memory-card, .story-card, .quiz-wrap, .timebox { background: #fcf1ec; }
 }
 @media (forced-colors: active) {
+  .romantic-sky { display: none; }
   .hero h1 span { background: none; color: CanvasText; }
   .dot::after { border: 1px solid ButtonText; }
   .dot.active::after { background: Highlight; }

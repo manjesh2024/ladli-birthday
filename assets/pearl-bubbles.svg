@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="216" viewBox="0 0 432 216">
+  <defs>
+    <radialGradient id="glass" cx=".35" cy=".28" r=".82">
+      <stop stop-color="#fff5ef" stop-opacity=".17"/><stop offset=".58" stop-color="#e2bbfd" stop-opacity=".04"/><stop offset=".88" stop-color="#f8b8da" stop-opacity=".24"/><stop offset="1" stop-color="#fff2ef" stop-opacity=".47"/>
+    </radialGradient>
+    <g id="pearl">
+      <circle r="7" fill="url(#glass)" stroke="#ffe0ec" stroke-opacity=".51" stroke-width=".8"/>
+      <path d="M-4.1-2.4q.6-2 2.7-2.4" fill="none" stroke="#fff9ef" stroke-opacity=".86" stroke-width="1.25" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#pearl" transform="translate(9 130) scale(.8)"/>
+  <use href="#pearl" transform="translate(22 115) scale(.4)"/>
+  <use href="#pearl" transform="translate(94 41) scale(1.05)"/>
+  <use href="#pearl" transform="translate(159 97) scale(.43)"/>
+  <use href="#pearl" transform="translate(185 188) scale(.87)"/>
+  <use href="#pearl" transform="translate(68 183) scale(.5)"/>
+  <use href="#pearl" transform="translate(241 62) scale(.53)"/>
+  <use href="#pearl" transform="translate(278 150) scale(.72)"/>
+  <use href="#pearl" transform="translate(338 104) scale(.4)"/>
+  <use href="#pearl" transform="translate(387 28) scale(.92)"/>
+  <use href="#pearl" transform="translate(399 17) scale(.34)"/>
+</svg>
