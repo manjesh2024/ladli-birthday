@@ -1,0 +1,67 @@
+/* Full-screen confetti and heart-butterflies. Nothing here takes a tap. */
+.surprise-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bit {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  background: var(--c);
+  border-radius: var(--radius, 2px);
+  animation: confetti-fall var(--dur) var(--delay) linear forwards;
+}
+.bit.ribbon { border-radius: 3px; }
+.bit.cannon { animation-name: confetti-cannon; }
+.bit.pop { animation-name: confetti-pop; }
+.bit.glint { animation: glint 1.15s ease forwards; background: #ffe7a8; border-radius: 50%; box-shadow: 0 0 8px #ffe7a8; }
+.heart-fly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 52px;
+  animation: float-up var(--dur) var(--delay) ease-out forwards;
+  filter: drop-shadow(0 4px 4px #5a203833);
+}
+.heart-fly svg { display: block; width: 100%; height: auto; animation: wing 1.1s ease-in-out infinite; }
+.story-trace { position: absolute; left: max(10px, 3vw); top: 14vh; width: 86px; height: 64vh; overflow: visible; }
+.story-trace path {
+  fill: none; stroke: #e7c27a; stroke-width: 2.2; stroke-linecap: round;
+  stroke-dasharray: 640; stroke-dashoffset: 640; animation: draw-line 1.5s ease forwards;
+}
+.story-trace .heart { stroke: #e28aa6; stroke-dasharray: 160; animation-delay: 1s; }
+.constellation { position: absolute; left: 50%; top: 16vh; width: 0; height: 0; }
+.constellation i {
+  position: absolute; left: var(--sx); top: var(--sy); color: #ff9db8; font-style: normal;
+  font-size: 14px; opacity: .25; animation: gather 1.35s ease forwards;
+}
+.seal-butterfly {
+  position: absolute; left: 50%; top: 38%; z-index: 6; width: 48px;
+  transform: translate(-50%, -78%); pointer-events: none;
+  filter: drop-shadow(0 3px 3px #5a203844);
+}
+.seal-butterfly svg { display: block; width: 100%; height: auto; animation: wing 1.3s ease-in-out infinite; }
+.envelope-button.opened .seal-butterfly { animation: butterfly-away 1.15s ease-in forwards; }
+@keyframes confetti-fall { to { transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)); opacity: .2; } }
+@keyframes confetti-cannon {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  40% { opacity: 1; transform: translate3d(var(--drift), var(--rise), 0) rotate(220deg); }
+  100% { opacity: 0; transform: translate3d(calc(var(--drift) * 1.25), 58vh, 0) rotate(var(--spin)); }
+}
+@keyframes confetti-pop { to { transform: translate3d(var(--drift), 88px, 0) rotate(var(--spin)); opacity: 0; } }
+@keyframes glint { 0% { transform: scale(.35); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes float-up { to { transform: translate(var(--fly), var(--lift)) scaleX(var(--face)); opacity: 0; } }
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+@keyframes gather { to { left: var(--x); top: var(--y); opacity: 1; } }
+@keyframes wing { 50% { transform: scaleX(.84); } }
+@keyframes butterfly-away { to { transform: translate(46px, -130px) scale(.62); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .surprise-layer { display: none; }
+  .seal-butterfly svg, .envelope-button.opened .seal-butterfly { animation: none; }
+  .envelope-button.opened .seal-butterfly { opacity: 0; }
+}

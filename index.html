@@ -128,7 +128,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="chapters.css?v=clean-header">
-<link rel="stylesheet" href="book.css?v=clean-header">
+<link rel="stylesheet" href="book.css?v=veil-pace-4">
+<link rel="stylesheet" href="surprises.css?v=2">
 </head>
 <body>
 <div class="romantic-sky" aria-hidden="true"></div>
@@ -258,6 +259,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <button class="cta secondary" id="quizNext" style="margin-top:12px" onclick="nextQuiz()" disabled>Next question →</button>
       <div class="quiz-result" id="quizResult" aria-live="polite" hidden>
         <div class="eyebrow">YOUR LITTLE QUIZ RESULT</div><strong id="quizScore">0 / 3</strong><p id="quizResultMessage"></p>
+        <button class="cta" id="quizSend" type="button" hidden>Jawab Maann ko bhejo 💌</button>
+        <p id="quizSendStatus" role="status"></p>
         <button class="cta secondary" onclick="restartQuiz()">Play again ↻</button>
       </div>
     </div>
@@ -275,6 +278,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
       <div class="timebox"><strong id="days">--</strong><span>DAYS</span></div><div class="timebox"><strong id="hours">--</strong><span>HOURS</span></div><div class="timebox"><strong id="minutes">--</strong><span>MINUTES</span></div><div class="timebox"><strong id="seconds">--</strong><span>SECONDS</span></div>
     </div>
     <p class="countdown-caption" id="countdownCaption">Every second brings us closer to your special day. ❤️</p>
+    <div class="wish-ask" id="wishAsk" hidden>
+      <div class="candle" id="birthdayCandle" aria-hidden="true"><span class="candle-flame"></span><span class="candle-stick"></span></div>
+      <p class="wish-prompt">Ladli, is saal tumhari ek khwahish kya hai? Mujhe likhkar batao. ❤️</p>
+      <textarea id="wishText" maxlength="500" rows="4" aria-label="Tumhari birthday wish" placeholder="Yahin likho…"></textarea>
+      <button class="cta" id="wishSend" type="button">Maann ko meri wish bhejo 💌</button>
+      <p class="wish-status" id="wishStatus" role="status"></p>
+    </div>
   </div>
 </section>
 
@@ -287,7 +297,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
     </div>
     <div class="letter-stage reveal">
       <button class="envelope-button" id="envelopeButton" onclick="openLetter()" aria-expanded="false" aria-controls="loveLetter" aria-label="Open your birthday letter">
-        <span class="envelope-back"></span><span class="envelope-paper"></span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-seal">♥</span><span class="envelope-label">TAP TO OPEN YOUR LETTER</span>
+        <span class="envelope-back"></span><span class="envelope-paper"></span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-seal">♥</span><span class="seal-butterfly" aria-hidden="true"><svg viewBox="0 0 64 48"><path fill="#f2b3c6" d="M32 24C22 8 8 6 4 16c8 2 12 10 14 16-10 2-16 10-12 16 8-4 14-12 16-18"/><path fill="#f0c98a" d="M32 24c10-16 24-18 28-8-8 2-12 10-14 16 10 2 16 10 12 16-8-4-14-12-16-18"/><path fill="#7a3048" d="M31 14c.6 8 .4 16 0 24 .8-8 .6-16 1-24z"/></svg></span><span class="envelope-label">TAP TO OPEN YOUR LETTER</span>
       </button>
     </div>
     <article class="letter hidden" id="loveLetter" lang="hi" tabindex="-1">
@@ -339,8 +349,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:f
 
 <audio id="birthdayMusic" src="assets/birthday-wish.mp3" data-song="assets/Meri_Laadli.mp3" preload="auto" autoplay hidden></audio>
 
+<script src="responses.js?v=sheet"></script>
+<script src="surprises.js?v=2"></script>
 <script src="soundtrack.js"></script>
-<script src="chapters.js?v=clean-header"></script>
+<script src="chapters.js?v=surprises"></script>
 <script>
 const memories=Array.from(document.querySelectorAll('.memory-card'));
 let memoryIndex=0;
@@ -374,7 +386,7 @@ const quiz=[
  {q:'Main tumhare liye kya hote dekhna chahta hoon?',a:['Har din ek nayi trip','Sabse bade birthday gifts','Tumhare har sapne poore hote hue','Social media par fame'],correct:2,correctFeedback:'Exactly! Main tumhare har sapne ko poora hote dekhna chahta hoon. ✨',wrongFeedback:'Mera wish tha ki main tumhare har sapne ko poora hote dekhun. ✨'},
  {q:'Main tumhari life mein kya banna chahta hoon?',a:['Tumhara personal photographer','Tumhari har smile ki wajah','Tumhara shopping partner','Tumhara alarm clock'],correct:1,correctFeedback:'Yes! Main tumhari har smile ki wajah banna chahta hoon. 💗',wrongFeedback:'Maine letter mein kaha tha: tumhari har smile ki wajah banna chahta hoon. 💗'}
 ];
-let quizIndex=0,quizAnswered=false,quizScore=0;
+let quizIndex=0,quizAnswered=false,quizScore=0,quizPicks=['','',''];
 function renderQuiz(){
  const q=quiz[quizIndex];quizAnswered=false;
  document.getElementById('quizCounter').textContent='QUESTION '+String(quizIndex+1).padStart(2,'0')+' · 03';
@@ -385,7 +397,7 @@ function renderQuiz(){
  q.a.forEach((answer,i)=>{
   const b=document.createElement('button');b.className='quiz-option';b.textContent=answer;
   b.onclick=()=>{
-   if(quizAnswered)return;quizAnswered=true;if(i===q.correct)quizScore++;
+   if(quizAnswered)return;quizAnswered=true;quizPicks[quizIndex]=answer;if(i===q.correct)quizScore++;
    [...root.children].forEach((option,j)=>{option.disabled=true;if(j===q.correct)option.classList.add('correct');if(j===i&&i!==q.correct)option.classList.add('wrong')});
    document.getElementById('quizFeedback').textContent=i===q.correct?q.correctFeedback:q.wrongFeedback;next.disabled=false;
   };root.appendChild(b);
@@ -398,22 +410,68 @@ function nextQuiz(){
  document.getElementById('quizQuestion').hidden=true;document.getElementById('quizOptions').hidden=true;document.getElementById('quizFeedback').hidden=true;document.getElementById('quizNext').hidden=true;document.getElementById('quizResult').hidden=false;
  document.getElementById('quizScore').textContent=quizScore+' / '+quiz.length;
  document.getElementById('quizResultMessage').textContent=quizScore===3?'Perfect score! You remembered every little wish. Tumhari smile hamesha bani rahe. ❤️':quizScore===2?'So close! You know my wishes well — and there is always more love in the letter. 💗':quizScore===1?'A sweet start! Read my little letter once more; every line has a wish for you. ❤️':'No worries, Ladli. This was just a little game — the real message is waiting in my letter. ❤️';
+ birthdayResponses.rememberQuiz(quizPicks,quizScore);
+ const send=document.getElementById('quizSend');
+ send.hidden=!birthdayResponses.endpoint;send.disabled=false;
+ document.getElementById('quizSendStatus').textContent='';
 }
 function restartQuiz(){
- quizIndex=0;quizScore=0;
+ quizIndex=0;quizScore=0;quizPicks=['','',''];
  document.getElementById('quizScore').textContent='0 / '+quiz.length;
  document.getElementById('quizResultMessage').textContent='';
+ document.getElementById('quizSendStatus').textContent='';
+ document.getElementById('quizSend').hidden=true;
  renderQuiz();
 }
 renderQuiz();
 
+const BIRTHDAY_AT=new Date('2026-12-19T00:00:00+05:30').getTime();
+let wishSent=false,showingWish=false;
+function wishMode(){
+ const preview=new URLSearchParams(location.search).get('preview')==='wish';
+ return Boolean(birthdayResponses.endpoint)&&(Date.now()>=BIRTHDAY_AT||preview);
+}
+function syncBirthday(){
+ const mode=wishMode();
+ const turn=document.querySelector('#birthday .page-turn');
+ document.getElementById('wishAsk').hidden=!mode;
+ document.querySelector('#birthday .countdown').hidden=mode;
+ document.getElementById('countdownCaption').hidden=mode;
+ if(mode!==showingWish){
+  showingWish=mode;
+  const title=document.querySelector('#birthday h2');
+  const desc=document.querySelector('#birthday .section-desc');
+  if(mode){title.innerHTML='Aaj ek wish <span class="script">maango.</span>';desc.textContent='Kuch wishes dil mein rakhte hain, kuch saath poori karte hain.'}
+  else{title.innerHTML='Counting down to <span class="script">your day.</span> 🎂';desc.textContent='19 December 2026 · A little more magic, just around the corner.'}
+ }
+ if(turn)turn.hidden=mode&&!wishSent;
+ document.getElementById('birthdayCandle').classList.toggle('out',wishSent);
+}
 function updateCountdown(){
- const target=new Date('2026-12-19T00:00:00+05:30').getTime();let diff=target-Date.now();
- if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');document.getElementById('countdownCaption').textContent='Today is your special day! Happy Birthday, Meri Ladli! ❤️';return}
- const vals=[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
- ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+ const diff=BIRTHDAY_AT-Date.now();
+ if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');document.getElementById('countdownCaption').textContent='Today is your special day! Happy Birthday, Meri Ladli! ❤️'}
+ else{
+  const vals=[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
+  ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+ }
+ syncBirthday();
 }
 updateCountdown();setInterval(updateCountdown,1000);
+document.getElementById('quizSend').addEventListener('click',async()=>{
+ const button=document.getElementById('quizSend'),status=document.getElementById('quizSendStatus');
+ button.disabled=true;status.textContent='Bhej rahe hain…';
+ try{await birthdayResponses.sendQuiz();status.textContent='Bhej diya 💌'}
+ catch{button.disabled=false;status.textContent='Abhi nahi pahuncha. Dobara bhejo — tumhare jawab yahin hain.'}
+});
+document.getElementById('wishSend').addEventListener('click',async()=>{
+ const button=document.getElementById('wishSend'),status=document.getElementById('wishStatus'),text=document.getElementById('wishText').value;
+ if(!text.trim()){status.textContent='Pehle apni wish likho, Ladli.';return}
+ button.disabled=true;status.textContent='Bhej rahe hain…';
+ try{
+  await birthdayResponses.sendWish(text);
+  wishSent=true;status.textContent='Bhej di 💌';celebrate(18);syncBirthday();
+ }catch{button.disabled=false;status.textContent='Abhi nahi pahunchi. Jo likha hai woh yahin hai — dobara bhejo.'}
+});
 
 let letterTimer,giftTimer;
 function showMessage(id,chapter,trigger,hideStage=false){
@@ -425,13 +483,13 @@ function showMessage(id,chapter,trigger,hideStage=false){
 }
 function openLetter(){
  const btn=document.getElementById('envelopeButton');if(btn.classList.contains('opened'))return;
- btn.classList.add('opened');btn.setAttribute('aria-expanded','true');celebrate(18);
+ btn.classList.add('opened');btn.setAttribute('aria-expanded','true');celebrate(18);pageSurprises.burst();
  btn.focus({preventScroll:true});
  letterTimer=setTimeout(()=>showMessage('loveLetter','letter',btn,true),reduceMotion?0:680);
 }
 function openGift(){
  const box=document.getElementById('giftBox');if(box.classList.contains('open'))return;
- box.classList.add('open');box.setAttribute('aria-expanded','true');box.focus({preventScroll:true});celebrate(48);
+ box.classList.add('open');box.setAttribute('aria-expanded','true');box.focus({preventScroll:true});celebrate(48);pageSurprises.burst();
  giftTimer=setTimeout(()=>showMessage('giftMessage','gift',box),reduceMotion?0:470);
 }
 function celebrate(count){
@@ -450,7 +508,9 @@ function replayStory(){
  document.querySelectorAll('.celebration-particle').forEach(particle=>particle.remove());
  document.getElementById('giftMessage').classList.add('hidden');document.getElementById('giftBox').classList.remove('open');document.getElementById('giftBox').setAttribute('aria-expanded','false');
  document.getElementById('loveLetter').classList.add('hidden');document.querySelector('.letter-stage').hidden=false;document.getElementById('envelopeButton').classList.remove('opened');document.getElementById('envelopeButton').setAttribute('aria-expanded','false');
- swipe=null;memoryIndex=0;renderMemories();restartQuiz();journey.reset();
+ swipe=null;memoryIndex=0;renderMemories();restartQuiz();birthdayResponses.forgetQuiz();
+ wishSent=false;document.getElementById('wishText').value='';document.getElementById('wishStatus').textContent='';document.getElementById('wishSend').disabled=false;syncBirthday();
+ journey.reset();
  document.querySelectorAll('.reveal.visible').forEach(el=>{el.classList.remove('visible');revealObserver.observe(el)});
  document.querySelectorAll('[data-tilt]').forEach(card=>card.style.removeProperty('transform'));
  heroCore.style.removeProperty('--look-x');heroCore.style.removeProperty('--look-y');

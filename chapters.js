@@ -84,7 +84,10 @@ const journey = (() => {
     showPage(i, flipping ? from : null);
     if (focus) chapter.querySelector('h1,h2').focus({preventScroll: true});
     window.scrollTo({top: 0, behavior: 'instant'});
-    if (!flipping) return;
+    if (!flipping) {
+      pageSurprises.play(chapter.id);
+      return;
+    }
 
     const shade = document.createElement('span');
     shade.className = 'binding-shadow';
@@ -108,9 +111,13 @@ const journey = (() => {
       chapter.animate([{opacity: 0}, {opacity: .86, offset: .43}, {opacity: 1}], timing)
     ];
     const thisTurn = turn = {from, to: chapter, sheet, shade, back, animations};
-    Promise.all(animations.map(a => a.finished)).then(() => {
-      if (turn === thisTurn) clearTurn();
-    }, () => { if (turn === thisTurn) clearTurn(); });
+    const landed = () => {
+      if (turn !== thisTurn) return;
+      const id = thisTurn.to.id;
+      clearTurn();
+      pageSurprises.play(id);
+    };
+    Promise.all(animations.map(a => a.finished)).then(landed, landed);
   }
 
   function fromAddress(event) {
